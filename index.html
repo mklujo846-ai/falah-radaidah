@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مؤسسة فلاح الردايدة | Falah Al-Radaideh Est.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }</style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+  <header class="bg-amber-950 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 id="brandTitle" class="text-xl md:text-2xl font-extrabold text-amber-300">مؤسسة فلاح الردايدة</h1>
+        <p id="brandSubtitle" class="text-xs md:text-sm text-stone-300">للسجاد والموكيت والإسفنج والأقمشة والجلسات العربية</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="fbTopBtn" href="https://www.facebook.com/FALAHCARPETS?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="bg-blue-700 hover:bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-bold transition">فيسبوك</a>
+        <button onclick="toggleLanguage()" id="langBtn" class="bg-amber-800 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition">English</button>
+        <button onclick="openLoginModal()" id="adminNavBtn" class="bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-amber-200 px-3 py-2 rounded-lg text-sm font-semibold transition">دخول الإدارة</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="bg-gradient-to-l from-amber-900 via-amber-950 to-stone-900 text-white py-12 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 id="heroTitle" class="text-2xl md:text-4xl font-extrabold mb-3 leading-relaxed">فخامة السجاد والموكيت، وأصالة الجلسات العربية بأجود أنواع الإسفنج والأقمشة</h2>
+      <p id="heroDesc" class="text-stone-300 text-sm md:text-base max-w-2xl mx-auto">تشكيلة واسعة تناسب جميع الأذواق والمساحات بجودة عالية وأسعار منافسة. اطلب مباشرة عبر واتساب.</p>
+    </div>
+  </section>
+
+  <section id="adminPanel" class="hidden max-w-5xl mx-auto mt-8 px-4">
+    <div class="bg-white border-2 border-amber-600 rounded-2xl shadow-xl p-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4 mb-6">
+        <div>
+          <h3 id="adminPanelTitle" class="text-xl font-extrabold text-amber-900">لوحة تحكم صاحب الموقع</h3>
+          <p id="adminPanelSub" class="text-xs text-stone-500">أنت مسجل كمالك للمؤسسة — يمكنك إضافة المنتجات وتعديل الأسعار وحذفها.</p>
+        </div>
+        <button onclick="logoutAdmin()" id="logoutBtn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-bold">تسجيل خروج</button>
+      </div>
+      <form id="productForm" onsubmit="addProduct(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-bold mb-1">اسم المنتج (بالعربي)</label>
+          <input type="text" id="prodNameAr" required placeholder="مثال: سجاد تركي فاخر" class="w-full border rounded-lg px-3 py-2 focus:outline-amber-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">Product Name (English)</label>
+          <input type="text" id="prodNameEn" required placeholder="e.g. Luxury Turkish Carpet" class="w-full border rounded-lg px-3 py-2 focus:outline-amber-600" dir="ltr" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">القسم</label>
+          <select id="prodCategory" class="w-full border rounded-lg px-3 py-2 focus:outline-amber-600">
+            <option value="carpets">السجاد / Carpets</option>
+            <option value="moquette">الموكيت / Moquette</option>
+            <option value="foam">الإسفنج / Foam</option>
+            <option value="fabrics">الأقمشة / Fabrics</option>
+            <option value="majlis">الجلسات العربية / Arabic Majlis</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">السعر (دينار أردني JOD)</label>
+          <input type="number" step="0.01" id="prodPrice" required placeholder="مثال: 45" class="w-full border rounded-lg px-3 py-2 focus:outline-amber-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">وصف مختصر (بالعربي)</label>
+          <input type="text" id="prodDescAr" placeholder="مقاس 2×3 متر - خامة ممتازة" class="w-full border rounded-lg px-3 py-2 focus:outline-amber-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">Short Description (English)</label>
+          <input type="text" id="prodDescEn" placeholder="2x3m size - High quality" class="w-full border rounded-lg px-3 py-2 focus:outline-amber-600" dir="ltr" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-bold mb-1">صورة المنتج (من جهازك)</label>
+          <input type="file" id="prodImage" accept="image/*" required class="w-full border rounded-lg px-3 py-2 bg-stone-50" />
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" class="w-full bg-amber-800 hover:bg-amber-900 text-white font-bold py-3 rounded-xl transition shadow">+ نشر المنتج في الموقع</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <main class="max-w-7xl mx-auto px-4 py-10">
+    <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-8">
+      <button onclick="filterProducts('all')" data-cat="all" class="cat-btn bg-amber-900 text-white px-4 py-2 rounded-full text-sm font-bold transition">الكل</button>
+      <button onclick="filterProducts('carpets')" data-cat="carpets" class="cat-btn bg-white border border-stone-300 hover:bg-amber-100 px-4 py-2 rounded-full text-sm font-bold transition">السجاد</button>
+      <button onclick="filterProducts('moquette')" data-cat="moquette" class="cat-btn bg-white border border-stone-300 hover:bg-amber-100 px-4 py-2 rounded-full text-sm font-bold transition">الموكيت</button>
+      <button onclick="filterProducts('foam')" data-cat="foam" class="cat-btn bg-white border border-stone-300 hover:bg-amber-100 px-4 py-2 rounded-full text-sm font-bold transition">الإسفنج</button>
+      <button onclick="filterProducts('fabrics')" data-cat="fabrics" class="cat-btn bg-white border border-stone-300 hover:bg-amber-100 px-4 py-2 rounded-full text-sm font-bold transition">الأقمشة</button>
+      <button onclick="filterProducts('majlis')" data-cat="majlis" class="cat-btn bg-white border border-stone-300 hover:bg-amber-100 px-4 py-2 rounded-full text-sm font-bold transition">الجلسات العربية</button>
+    </div>
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <p id="emptyMsg" class="hidden text-center text-stone-500 py-12 text-lg font-semibold">لا توجد منتجات مضافة في هذا القسم حالياً.</p>
+  </main>
+
+  <footer class="bg-stone-900 text-stone-400 py-8 px-4 mt-12 text-center text-sm space-y-2">
+    <p id="footerText">© 2026 مؤسسة فلاح الردايدة - جميع الحقوق محفوظة</p>
+    <p><a id="fbFooterLink" href="https://www.facebook.com/FALAHCARPETS?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline font-semibold">صفحتنا على فيسبوك</a></p>
+  </footer>
+
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-extrabold text-amber-950">تسجيل دخول صاحب المؤسسة</h3>
+        <button onclick="closeLoginModal()" class="text-stone-400 hover:text-stone-700 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-stone-500 mb-4">هذه المنطقة مخصصة لصاحب الموقع فقط لإضافة الصور وتعديل الأسعار.</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold mb-1">البريد الإلكتروني للمالك</label>
+          <input type="email" id="adminEmail" required placeholder="falah@radaideh.com" class="w-full border rounded-lg px-3 py-2" dir="ltr" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">كلمة المرور</label>
+          <input type="password" id="adminPassword" required placeholder="••••••••" class="w-full border rounded-lg px-3 py-2" dir="ltr" />
+        </div>
+        <p id="loginError" class="hidden text-red-600 text-xs font-bold"></p>
+        <button type="submit" class="w-full bg-amber-900 hover:bg-amber-950 text-white font-bold py-2.5 rounded-lg">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_EMAIL = "falah@radaideh.com";
+    const OWNER_PASS = "Falah@2026";
+    const WHATSAPP_NUMBER = "962795374311";
+    const FACEBOOK_URL = "https://www.facebook.com/FALAHCARPETS?mibextid=ZbWKwL";
+    let currentLang = "ar", currentCategory = "all", isOwnerLoggedIn = sessionStorage.getItem("falah_owner_auth") === "true";
+    const defaultProducts = [
+      { id: "1", category: "carpets", nameAr: "سجاد شرقي فاخر", nameEn: "Luxury Oriental Carpet", descAr: "نقشة كلاسيكية فاخرة، مقاس 3×4 متر، كثافة عالية", descEn: "Classic luxury pattern, 3x4m size, high density", price: "85", image: "https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=80" },
+      { id: "2", category: "majlis", nameAr: "جلسة عربية تراثية متكاملة", nameEn: "Traditional Arabic Majlis Set", descAr: "إسفنج ضغط عالي مع أقمشة سدو وتطريز فاخر", descEn: "High-density foam with authentic Sadu woven fabrics", price: "240", image: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80" },
+      { id: "3", category: "moquette", nameAr: "موكيت غرف وصالات ناعم", nameEn: "Soft Room & Hall Moquette", descAr: "سعر المتر المربع - عازل للصوت وسهل التنظيف", descEn: "Price per sqm - Sound insulating & easy to clean", price: "6.5", image: "https://images.unsplash.com/photo-1558603668-6570496b66f8?auto=format&fit=crop&w=800&q=80" }
+    ];
+    let products = JSON.parse(localStorage.getItem("falah_products")) || defaultProducts;
+    const i18n = {
+      ar: {
+        brandTitle: "مؤسسة فلاح الردايدة", brandSubtitle: "للسجاد والموكيت والإسفنج والأقمشة والجلسات العربية",
+        fbTop: "فيسبوك", fbFooter: "صفحتنا على فيسبوك", langBtn: "English",
+        heroTitle: "فخامة السجاد والموكيت، وأصالة الجلسات العربية بأجود أنواع الإسفنج والأقمشة",
+        heroDesc: "تشكيلة واسعة تناسب جميع الأذواق والمساحات بجودة عالية وأسعار منافسة. اطلب مباشرة عبر واتساب.",
+        cats: { all: "الكل", carpets: "السجاد", moquette: "الموكيت", foam: "الإسفنج", fabrics: "الأقمشة", majlis: "الجلسات العربية" },
+        orderBtn: "اطلب عبر واتساب", currency: "د.أ", editPrice: "تعديل السعر", deleteBtn: "حذف",
+        emptyMsg: "لا توجد منتجات مضافة في هذا القسم حالياً.", footerText: "© 2026 مؤسسة فلاح الردايدة - جميع الحقوق محفوظة"
+      },
+      en: {
+        brandTitle: "Falah Al-Radaideh Est.", brandSubtitle: "Carpets, Moquette, Foam, Fabrics & Arabic Majlis",
+        fbTop: "Facebook", fbFooter: "Our Facebook Page", langBtn: "العربية",
+        heroTitle: "Luxury Carpets & Moquette, and Authentic Arabic Majlis with the Finest Foam & Fabrics",
+        heroDesc: "Wide selection tailored for every home and space with top quality and competitive prices. Order directly via WhatsApp.",
+        cats: { all: "All", carpets: "Carpets", moquette: "Moquette", foam: "Foam", fabrics: "Fabrics", majlis: "Arabic Majlis" },
+        orderBtn: "Order on WhatsApp", currency: "JOD", editPrice: "Edit Price", deleteBtn: "Delete",
+        emptyMsg: "No products available in this category yet.", footerText: "© 2026 Falah Al-Radaideh Establishment - All Rights Reserved"
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      document.documentElement.lang = currentLang; document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      updateTexts(); renderProducts();
+    }
+    function updateTexts() {
+      const t = i18n[currentLang];
+      document.getElementById("brandTitle").textContent = t.brandTitle; document.getElementById("brandSubtitle").textContent = t.brandSubtitle;
+      document.getElementById("fbTopBtn").textContent = t.fbTop; document.getElementById("fbTopBtn").href = FACEBOOK_URL;
+      document.getElementById("fbFooterLink").textContent = t.fbFooter; document.getElementById("fbFooterLink").href = FACEBOOK_URL;
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("adminNavBtn").textContent = isOwnerLoggedIn ? (currentLang === "ar" ? "وضع المالك مفعّل" : "Owner Mode Active") : (currentLang === "ar" ? "دخول الإدارة" : "Owner Login");
+      document.getElementById("heroTitle").textContent = t.heroTitle; document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("emptyMsg").textContent = t.emptyMsg; document.getElementById("footerText").textContent = t.footerText;
+      document.querySelectorAll(".cat-btn").forEach(btn => { btn.textContent = t.cats[btn.getAttribute("data-cat")]; });
+    }
+    function filterProducts(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.className = btn.getAttribute("data-cat") === cat ? "cat-btn bg-amber-900 text-white px-4 py-2 rounded-full text-sm font-bold transition" : "cat-btn bg-white border border-stone-300 hover:bg-amber-100 px-4 py-2 rounded-full text-sm font-bold transition";
+      });
+      renderProducts();
+    }
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid"), emptyMsg = document.getElementById("emptyMsg"), t = i18n[currentLang];
+      const filtered = currentCategory === "all" ? products : products.filter(p => p.category === currentCategory);
+      grid.innerHTML = "";
+      if (!filtered.length) { emptyMsg.classList.remove("hidden"); return; }
+      emptyMsg.classList.add("hidden");
+      filtered.forEach(prod => {
+        const name = currentLang === "ar" ? prod.nameAr : prod.nameEn, desc = currentLang === "ar" ? prod.descAr : prod.descEn;
+        const waText = encodeURIComponent(`مرحباً مؤسسة فلاح الردايدة، أرغب بالاستفسار/الطلب عن: ${prod.nameAr} (السعر: ${prod.price} د.أ)`);
+        const ownerControls = isOwnerLoggedIn ? `<div class="flex gap-2 mt-3 pt-3 border-t border-stone-200"><button onclick="editProductPrice('${prod.id}')" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold py-2 rounded-lg">${t.editPrice}</button><button onclick="deleteProduct('${prod.id}')" class="flex-1 bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold py-2 rounded-lg">${t.deleteBtn}</button></div>` : "";
+        grid.innerHTML += `<div class="bg-white rounded-2xl shadow-md overflow-hidden border border-stone-200 flex flex-col justify-between hover:shadow-xl transition"><div><div class="relative h-56 bg-stone-200"><img src="${prod.image}" alt="${name}" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 bg-amber-950/85 text-amber-200 text-xs font-bold px-3 py-1 rounded-full">${t.cats[prod.category] || ""}</span></div><div class="p-5"><div class="flex justify-between items-start gap-2 mb-2"><h3 class="text-lg font-extrabold text-stone-900">${name}</h3><span class="bg-amber-100 text-amber-950 font-extrabold px-3 py-1 rounded-lg text-sm whitespace-nowrap">${prod.price} ${t.currency}</span></div><p class="text-stone-600 text-sm leading-relaxed">${desc || ""}</p></div></div><div class="px-5 pb-5"><a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition">${t.orderBtn}</a>${ownerControls}</div></div>`;
+      });
+    }
+    function openLoginModal() { if (isOwnerLoggedIn) { document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" }); return; } document.getElementById("loginModal").classList.remove("hidden"); }
+    function closeLoginModal() { document.getElementById("loginModal").classList.add("hidden"); document.getElementById("loginError").classList.add("hidden"); }
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      if (document.getElementById("adminEmail").value.trim().toLowerCase() === OWNER_EMAIL.toLowerCase() && document.getElementById("adminPassword").value === OWNER_PASS) {
+        isOwnerLoggedIn = true; sessionStorage.setItem("falah_owner_auth", "true"); closeLoginModal(); syncAdminState();
+      } else {
+        const err = document.getElementById("loginError");
+        err.textContent = currentLang === "ar" ? "بيانات الدخول غير صحيحة. هذا القسم مخصص لصاحب المؤسسة فقط." : "Invalid credentials.";
+        err.classList.remove("hidden");
+      }
+    }
+    function logoutAdmin() { isOwnerLoggedIn = false; sessionStorage.removeItem("falah_owner_auth"); syncAdminState(); }
+    function syncAdminState() { document.getElementById("adminPanel").classList.toggle("hidden", !isOwnerLoggedIn); updateTexts(); renderProducts(); }
+    function addProduct(e) {
+      e.preventDefault(); if (!isOwnerLoggedIn) return;
+      const file = document.getElementById("prodImage").files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas"), scale = Math.min(1, 800 / img.width);
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          products.unshift({ id: Date.now().toString(), category: document.getElementById("prodCategory").value, nameAr: document.getElementById("prodNameAr").value.trim(), nameEn: document.getElementById("prodNameEn").value.trim(), descAr: document.getElementById("prodDescAr").value.trim(), descEn: document.getElementById("prodDescEn").value.trim(), price: document.getElementById("prodPrice").value.trim(), image: canvas.toDataURL("image/jpeg", 0.8) });
+          localStorage.setItem("falah_products", JSON.stringify(products)); document.getElementById("productForm").reset(); renderProducts();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function editProductPrice(id) {
+      if (!isOwnerLoggedIn) return;
+      const prod = products.find(p => p.id === id); if (!prod) return;
+      const newPrice = prompt(currentLang === "ar" ? `السعر الجديد لـ (${prod.nameAr}):` : `New price for (${prod.nameEn}):`, prod.price);
+      if (newPrice && !isNaN(newPrice)) { prod.price = newPrice.trim(); localStorage.setItem("falah_products", JSON.stringify(products)); renderProducts(); }
+    }
+    function deleteProduct(id) {
+      if (!isOwnerLoggedIn) return;
+      if (confirm(currentLang === "ar" ? "حذف هذا المنتج نهائياً؟" : "Delete this product?")) {
+        products = products.filter(p => p.id !== id); localStorage.setItem("falah_products", JSON.stringify(products)); renderProducts();
+      }
+    }
+    syncAdminState();
+  </script>
+</body>
+</html>
