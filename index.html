@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -24,6 +23,12 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <!-- زر واتساب -->
+        <a id="waBtn" href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer"
+          class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition inline-flex items-center gap-1.5">
+          <span>واتساب</span>
+        </a>
+
         <!-- زر فيسبوك -->
         <a id="fbBtn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
           class="bg-blue-600 hover:bg-blue-500 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition inline-flex items-center gap-1.5">
@@ -85,6 +90,10 @@
   <!-- تذييل الصفحة -->
   <footer class="bg-stone-900 text-stone-300 text-center py-5 text-xs md:text-sm mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 px-4">
     <span>مؤسسة فلاح الردايدة — سجاد، موكيت، إسفنج وجلسات عربية</span>
+    <span class="hidden sm:inline">|</span>
+    <a href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 underline font-bold">
+      واتساب: +962 7 9537 4311
+    </a>
     <span class="hidden sm:inline">|</span>
     <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline font-bold">
       صفحتنا على فيسبوك
@@ -184,8 +193,9 @@
       </form>
     </div>
   </div>
-Q  <script>
+  <script>
     const FIREBASE_DB_URL = "https://falah-store-41f60-default-rtdb.firebaseio.com";
+    const WHATSAPP_NUMBER = "962795374311";
     const FACEBOOK_URL = "https://www.facebook.com"; // غيّر هذا الرابط لرابط صفحتك على فيسبوك
     const ADMIN_EMAIL = "falah@radaideh.com";
     const ADMIN_PASS = "Falah@2026";
@@ -232,6 +242,12 @@ Q  <script>
     let currentImageData = "";
 
     document.getElementById("fbBtn").href = FACEBOOK_URL;
+    document.getElementById("waBtn").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+    function getWhatsappProductLink(product) {
+      const text = `مرحباً، أود الاستفسار/الطلب عن المنتج: ${product.name || ""} (${product.price || ""})`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
 
     function setPreviewImage(src) {
       currentImageData = src || "";
@@ -520,15 +536,19 @@ Q  <script>
             </div>
           </div>
 
-          <div class="px-5 py-4 bg-stone-50 border-t border-stone-100 flex items-center justify-between gap-2">
+          <div class="px-5 py-4 bg-stone-50 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
             <span class="font-extrabold text-amber-900 text-base">${p.price || ""}</span>
-            ${isAdmin
-              ? `<div class="flex items-center gap-2">
-                  <button onclick="startEditProduct('${p.id}')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">تعديل</button>
-                  <button onclick="deleteProduct('${p.id}')" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">حذف</button>
-                </div>`
-              : ""
-            }
+            <div class="flex items-center gap-2">
+              <a href="${getWhatsappProductLink(p)}" target="_blank" rel="noopener noreferrer"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                واتساب
+              </a>
+              ${isAdmin
+                ? `<button onclick="startEditProduct('${p.id}')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">تعديل</button>
+                   <button onclick="deleteProduct('${p.id}')" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">حذف</button>`
+                : ""
+              }
+            </div>
           </div>
         </div>
       `).join("");
