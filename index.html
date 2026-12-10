@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -23,11 +24,21 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="langBtn" onclick="toggleLanguage()" class="bg-amber-800 hover:bg-amber-700 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg transition cursor-pointer">
+        <!-- زر فيسبوك -->
+        <a id="fbBtn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
+          class="bg-blue-600 hover:bg-blue-500 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition inline-flex items-center gap-1.5">
+          <span>فيسبوك</span>
+        </a>
+
+        <!-- زر اللغة -->
+        <button id="langBtn" onclick="toggleLanguage()"
+          class="bg-amber-800 hover:bg-amber-700 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg transition cursor-pointer">
           English
         </button>
 
-        <button id="adminNavBtn" onclick="openAdminModal()" class="bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs md:text-sm font-extrabold px-4 py-2 rounded-lg shadow transition cursor-pointer">
+        <!-- زر الإدارة -->
+        <button id="adminNavBtn" onclick="openAdminModal()"
+          class="bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs md:text-sm font-extrabold px-4 py-2 rounded-lg shadow transition cursor-pointer">
           دخول الإدارة
         </button>
       </div>
@@ -40,13 +51,15 @@
     <!-- شريط حالة الإدارة عند تسجيل الدخول -->
     <div id="adminBanner" class="hidden mb-6 bg-amber-100 border border-amber-300 text-amber-950 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="font-bold text-sm">
-        وضع الإدارة مفعل — يمكنك إضافة أو حذف المنتجات وتظهر فوراً لجميع الأجهزة.
+        وضع الإدارة مفعل — يمكنك إضافة، تعديل، أو حذف المنتجات والصور وتظهر للجميع فوراً.
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openAddProductModal()" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition cursor-pointer">
+        <button onclick="openProductFormModal()"
+          class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition cursor-pointer">
           + إضافة منتج
         </button>
-        <button onclick="logoutAdmin()" class="bg-red-700 hover:bg-red-600 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg transition cursor-pointer">
+        <button onclick="logoutAdmin()"
+          class="bg-red-700 hover:bg-red-600 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg transition cursor-pointer">
           خروج
         </button>
       </div>
@@ -70,8 +83,12 @@
   </main>
 
   <!-- تذييل الصفحة -->
-  <footer class="bg-stone-900 text-stone-300 text-center py-5 text-xs md:text-sm mt-10">
-    مؤسسة فلاح الردايدة — جميع الحقوق محفوظة
+  <footer class="bg-stone-900 text-stone-300 text-center py-5 text-xs md:text-sm mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 px-4">
+    <span>مؤسسة فلاح الردايدة — سجاد، موكيت، إسفنج وجلسات عربية</span>
+    <span class="hidden sm:inline">|</span>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline font-bold">
+      صفحتنا على فيسبوك
+    </a>
   </footer>
 
   <!-- نافذة تسجيل دخول الإدارة -->
@@ -101,25 +118,29 @@
     </div>
   </div>
 
-  <!-- نافذة إضافة منتج جديد -->
-  <div id="addProductModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+  <!-- نافذة إضافة / تعديل منتج -->
+  <div id="productFormModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b pb-3">
-        <h2 class="text-lg font-extrabold text-stone-900">إضافة منتج جديد</h2>
-        <button onclick="closeAddProductModal()" class="text-stone-500 hover:text-stone-800 font-bold text-xl cursor-pointer">&times;</button>
+        <h2 id="productModalTitle" class="text-lg font-extrabold text-stone-900">إضافة منتج جديد</h2>
+        <button onclick="closeProductFormModal()" class="text-stone-500 hover:text-stone-800 font-bold text-xl cursor-pointer">&times;</button>
       </div>
 
-      <form id="addProductForm" onsubmit="handleAddProduct(event)" class="space-y-3">
+      <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-3">
+        <input id="editProductId" type="hidden" />
+
         <div>
           <label class="block text-sm font-bold mb-1">اسم المنتج</label>
           <input id="prodName" type="text" required placeholder="مثال: سجادة تركية فاخرة"
             class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
         </div>
+
         <div>
-          <label class="block text-sm font-bold mb-1">السعر (دينار)</label>
+          <label class="block text-sm font-bold mb-1">السعر</label>
           <input id="prodPrice" type="text" required placeholder="مثال: 45 دينار"
             class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
         </div>
+
         <div>
           <label class="block text-sm font-bold mb-1">التصنيف</label>
           <select id="prodCategory" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
@@ -129,25 +150,43 @@
             <option value="majlis">جلسات عربية</option>
           </select>
         </div>
+
         <div>
-          <label class="block text-sm font-bold mb-1">رابط الصورة (اختياري)</label>
-          <input id="prodImage" type="url" placeholder="https://..."
+          <label class="block text-sm font-bold mb-1">اختيار صورة من الجهاز أو التلفون</label>
+          <input id="prodFile" type="file" accept="image/*" onchange="handleFileSelect(event)"
+            class="w-full border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs bg-stone-50" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold mb-1">أو رابط صورة مباشر (اختياري)</label>
+          <input id="prodImageUrl" type="url" oninput="handleUrlInput(event)" placeholder="https://..."
             class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
         </div>
+
+        <!-- معاينة الصورة -->
+        <div id="imagePreviewBox" class="hidden border border-stone-200 rounded-xl p-2 bg-stone-50 text-center space-y-2">
+          <img id="imagePreviewImg" src="" alt="معاينة الصورة" class="w-full h-40 object-cover rounded-lg mx-auto" />
+          <button type="button" onclick="clearProductImage()" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">
+            إزالة الصورة
+          </button>
+        </div>
+
         <div>
           <label class="block text-sm font-bold mb-1">الوصف</label>
           <textarea id="prodDesc" rows="2" placeholder="وصف مختصر للمنتج..."
             class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm"></textarea>
         </div>
-        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-lg transition cursor-pointer">
+
+        <button id="saveProdBtn" type="submit"
+          class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-lg transition cursor-pointer">
           حفظ المنتج
         </button>
       </form>
     </div>
   </div>
-
-  <script>
+Q  <script>
     const FIREBASE_DB_URL = "https://falah-store-41f60-default-rtdb.firebaseio.com";
+    const FACEBOOK_URL = "https://www.facebook.com"; // غيّر هذا الرابط لرابط صفحتك على فيسبوك
     const ADMIN_EMAIL = "falah@radaideh.com";
     const ADMIN_PASS = "Falah@2026";
 
@@ -190,6 +229,57 @@
     let currentCategory = "all";
     let isAdmin = sessionStorage.getItem("falah_admin_logged") === "true";
     let currentLang = "ar";
+    let currentImageData = "";
+
+    document.getElementById("fbBtn").href = FACEBOOK_URL;
+
+    function setPreviewImage(src) {
+      currentImageData = src || "";
+      const box = document.getElementById("imagePreviewBox");
+      const img = document.getElementById("imagePreviewImg");
+      if (currentImageData) {
+        img.src = currentImageData;
+        box.classList.remove("hidden");
+      } else {
+        img.src = "";
+        box.classList.add("hidden");
+      }
+    }
+
+    function clearProductImage() {
+      document.getElementById("prodFile").value = "";
+      document.getElementById("prodImageUrl").value = "";
+      setPreviewImage("");
+    }
+
+    function handleUrlInput(e) {
+      const val = e.target.value.trim();
+      setPreviewImage(val);
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          const maxWidth = 800;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("prodImageUrl").value = "";
+          setPreviewImage(compressedDataUrl);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     function updateAdminUI() {
       const banner = document.getElementById("adminBanner");
@@ -206,7 +296,7 @@
 
     function openAdminModal() {
       if (isAdmin) {
-        openAddProductModal();
+        openProductFormModal();
         return;
       }
       document.getElementById("loginError").classList.add("hidden");
@@ -240,12 +330,32 @@
       updateAdminUI();
     }
 
-    function openAddProductModal() {
-      document.getElementById("addProductModal").classList.remove("hidden");
+    function openProductFormModal(product = null) {
+      document.getElementById("productForm").reset();
+      document.getElementById("prodFile").value = "";
+
+      if (product) {
+        document.getElementById("productModalTitle").textContent = "تعديل المنتج";
+        document.getElementById("editProductId").value = product.id;
+        document.getElementById("prodName").value = product.name || "";
+        document.getElementById("prodPrice").value = product.price || "";
+        document.getElementById("prodCategory").value = product.category || "sajjad";
+        document.getElementById("prodDesc").value = product.description || "";
+        if (product.image && product.image.startsWith("http")) {
+          document.getElementById("prodImageUrl").value = product.image;
+        }
+        setPreviewImage(product.image || "");
+      } else {
+        document.getElementById("productModalTitle").textContent = "إضافة منتج جديد";
+        document.getElementById("editProductId").value = "";
+        setPreviewImage("");
+      }
+
+      document.getElementById("productFormModal").classList.remove("hidden");
     }
 
-    function closeAddProductModal() {
-      document.getElementById("addProductModal").classList.add("hidden");
+    function closeProductFormModal() {
+      document.getElementById("productFormModal").classList.add("hidden");
     }
 
     async function loadProductsFromCloud() {
@@ -254,7 +364,7 @@
       statusEl.textContent = currentLang === "ar" ? "جاري تحميل المنتجات..." : "Loading products...";
 
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/products.json`);
+        const res = await fetch(`${FIREBASE_DB_URL}/products.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("Network error");
         const data = await res.json();
 
@@ -264,7 +374,6 @@
             ...val
           }));
         } else {
-          // تهيئة قاعدة البيانات بالمنتجات الافتراضية أول مرة إذا كانت فارغة
           allProducts = [...DEFAULT_PRODUCTS];
           await seedDefaultProducts();
         }
@@ -288,33 +397,58 @@
       }
     }
 
-    async function handleAddProduct(e) {
+    async function handleSaveProduct(e) {
       e.preventDefault();
       if (!isAdmin) return;
 
+      const editId = document.getElementById("editProductId").value.trim();
       const name = document.getElementById("prodName").value.trim();
       const price = document.getElementById("prodPrice").value.trim();
       const category = document.getElementById("prodCategory").value;
-      const image = document.getElementById("prodImage").value.trim();
+      const urlVal = document.getElementById("prodImageUrl").value.trim();
+      const image = currentImageData || urlVal || "";
       const description = document.getElementById("prodDesc").value.trim();
 
-      const newProduct = { name, price, category, image, description };
+      const productData = { name, price, category, image, description };
+      const btn = document.getElementById("saveProdBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري الحفظ...";
 
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/products.json`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(newProduct)
-        });
-        if (!res.ok) throw new Error("Failed to save");
-        const created = await res.json();
+        if (editId) {
+          const res = await fetch(`${FIREBASE_DB_URL}/products/${editId}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(productData)
+          });
+          if (!res.ok) throw new Error("Failed to update");
+          allProducts = allProducts.map((p) => (p.id === editId ? { id: editId, ...productData } : p));
+        } else {
+          const res = await fetch(`${FIREBASE_DB_URL}/products.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(productData)
+          });
+          if (!res.ok) throw new Error("Failed to save");
+          const created = await res.json();
+          allProducts.push({ id: created.name, ...productData });
+        }
 
-        allProducts.push({ id: created.name, ...newProduct });
-        document.getElementById("addProductForm").reset();
-        closeAddProductModal();
+        closeProductFormModal();
         renderProducts();
       } catch (err) {
-        alert("تعذر حفظ المنتج، تأكد من صلاحيات قاعدة البيانات.");
+        alert("تعذر حفظ المنتج، تأكد من صلاحيات قاعدة البيانات أو حجم الصورة.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "حفظ المنتج";
+      }
+    }
+
+    function startEditProduct(id) {
+      if (!isAdmin) return;
+      const prod = allProducts.find((p) => p.id === id);
+      if (prod) {
+        openProductFormModal(prod);
       }
     }
 
@@ -374,8 +508,8 @@
         <div class="bg-white rounded-2xl shadow-md border border-stone-200 overflow-hidden flex flex-col justify-between">
           <div>
             ${p.image
-              ? `<img src="${p.image}" alt="${p.name}" class="w-full h-48 object-cover" onerror="this.style.display='none'" />`
-              : `<div class="w-full h-36 bg-amber-950/5 flex items-center justify-center text-amber-900 font-extrabold text-base px-4 text-center">${getCategoryLabel(p.category)}</div>`
+              ? `<img src="${p.image}" alt="${p.name}" class="w-full h-52 object-cover" onerror="this.style.display='none'" />`
+              : `<div class="w-full h-40 bg-amber-950/5 flex items-center justify-center text-amber-900 font-extrabold text-base px-4 text-center">${getCategoryLabel(p.category)}</div>`
             }
             <div class="p-5 space-y-2">
               <div class="flex items-start justify-between gap-2">
@@ -389,7 +523,10 @@
           <div class="px-5 py-4 bg-stone-50 border-t border-stone-100 flex items-center justify-between gap-2">
             <span class="font-extrabold text-amber-900 text-base">${p.price || ""}</span>
             ${isAdmin
-              ? `<button onclick="deleteProduct('${p.id}')" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">حذف</button>`
+              ? `<div class="flex items-center gap-2">
+                  <button onclick="startEditProduct('${p.id}')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">تعديل</button>
+                  <button onclick="deleteProduct('${p.id}')" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">حذف</button>
+                </div>`
               : ""
             }
           </div>
