@@ -19,7 +19,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div>
         <h1 id="brandTitle" class="text-xl md:text-2xl font-extrabold text-amber-300">مؤسسة فلاح الردايدة</h1>
-        <p id="brandSubtitle" class="text-xs md:text-sm text-stone-300">سجاد، موكيت، إسفنج وجلسات عربية</p>
+        <p id="brandSubtitle" class="text-xs md:text-sm text-stone-300">سجاد، موكيت، إسفنج، أقمشة، جلود وجلسات عربية</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -70,13 +70,16 @@
       </div>
     </div>
 
-    <!-- فلاتر التصنيفات -->
+    <!-- أزرار التصنيفات وتصفية البضاعة -->
     <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-8">
       <button onclick="filterProducts('all')" data-cat="all" class="cat-btn bg-amber-900 text-white text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">الكل</button>
       <button onclick="filterProducts('sajjad')" data-cat="sajjad" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">سجاد</button>
       <button onclick="filterProducts('moket')" data-cat="moket" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">موكيت</button>
       <button onclick="filterProducts('sponge')" data-cat="sponge" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">إسفنج</button>
+      <button onclick="filterProducts('fabrics')" data-cat="fabrics" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">الأقمشة</button>
+      <button onclick="filterProducts('leather')" data-cat="leather" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">الجلود</button>
       <button onclick="filterProducts('majlis')" data-cat="majlis" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">جلسات عربية</button>
+      <button onclick="filterProducts('clearance')" data-cat="clearance" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">تصفية البضاعة</button>
     </div>
 
     <!-- حالة التحميل / المنتجات -->
@@ -89,7 +92,7 @@
 
   <!-- تذييل الصفحة -->
   <footer class="bg-stone-900 text-stone-300 text-center py-5 text-xs md:text-sm mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 px-4">
-    <span>مؤسسة فلاح الردايدة — سجاد، موكيت، إسفنج وجلسات عربية</span>
+    <span>مؤسسة فلاح الردايدة — سجاد، موكيت، إسفنج، أقمشة، جلود وجلسات عربية</span>
     <span class="hidden sm:inline">|</span>
     <a href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 underline font-bold">
       واتساب: +962 7 9537 4311
@@ -156,7 +159,10 @@
             <option value="sajjad">سجاد</option>
             <option value="moket">موكيت</option>
             <option value="sponge">إسفنج</option>
+            <option value="fabrics">الأقمشة</option>
+            <option value="leather">الجلود</option>
             <option value="majlis">جلسات عربية</option>
+            <option value="clearance">تصفية البضاعة</option>
           </select>
         </div>
 
@@ -227,10 +233,34 @@
       },
       {
         id: "default-4",
+        name: "أقمشة جلسات ومفروشات",
+        price: "6 دينار / متر",
+        category: "fabrics",
+        description: "أقمشة متنوعة للجلسات والكنب بتشكيلة ألوان وملمس مريح.",
+        image: ""
+      },
+      {
+        id: "default-5",
+        name: "جلود تنجيد فاخرة",
+        price: "9 دينار / متر",
+        category: "leather",
+        description: "جلود عملية وسهلة التنظيف لتنجيد الجلسات والكنب والمقاعد.",
+        image: ""
+      },
+      {
+        id: "default-6",
         name: "جلسة عربية متكاملة",
         price: "140 دينار",
         category: "majlis",
         description: "جلسة عربية أنيقة ومريحة للضيوف مع مساند وتفاصيل متقنة.",
+        image: ""
+      },
+      {
+        id: "default-7",
+        name: "عرض تصفية بضاعة متنوعة",
+        price: "25 دينار",
+        category: "clearance",
+        description: "قطع مختارة ضمن تصفية البضاعة بأسعار مميزة حتى نفاد الكمية.",
         image: ""
       }
     ];
@@ -500,7 +530,10 @@
         sajjad: currentLang === "ar" ? "سجاد" : "Carpets",
         moket: currentLang === "ar" ? "موكيت" : "Moquette",
         sponge: currentLang === "ar" ? "إسفنج" : "Sponge",
-        majlis: currentLang === "ar" ? "جلسات عربية" : "Arabic Majlis"
+        fabrics: currentLang === "ar" ? "الأقمشة" : "Fabrics",
+        leather: currentLang === "ar" ? "الجلود" : "Leather",
+        majlis: currentLang === "ar" ? "جلسات عربية" : "Arabic Majlis",
+        clearance: currentLang === "ar" ? "تصفية البضاعة" : "Clearance"
       };
       return map[cat] || cat;
     }
@@ -560,14 +593,14 @@
         document.documentElement.lang = "en";
         document.documentElement.dir = "ltr";
         document.getElementById("brandTitle").textContent = "Falah Al-Radaideh Est.";
-        document.getElementById("brandSubtitle").textContent = "Carpets, Moquette, Sponge & Arabic Majlis";
+        document.getElementById("brandSubtitle").textContent = "Carpets, Moquette, Sponge, Fabrics, Leather & Arabic Majlis";
         document.getElementById("langBtn").textContent = "العربية";
       } else {
         currentLang = "ar";
         document.documentElement.lang = "ar";
         document.documentElement.dir = "rtl";
         document.getElementById("brandTitle").textContent = "مؤسسة فلاح الردايدة";
-        document.getElementById("brandSubtitle").textContent = "سجاد، موكيت، إسفنج وجلسات عربية";
+        document.getElementById("brandSubtitle").textContent = "سجاد، موكيت، إسفنج، أقمشة، جلود وجلسات عربية";
         document.getElementById("langBtn").textContent = "English";
       }
       updateAdminUI();
