@@ -241,11 +241,18 @@
         </div>
       </div>
 
-      <div class="space-y-1">
-        <label class="block text-xs font-bold text-stone-700">ملاحظة إضافية أو قياس / عنوان توصيل (اختياري)</label>
-        <input id="cartCustomerNote" type="text" placeholder="مثال: القياس 4×3 متر أو التوصيل في إربد..."
+           <div class="space-y-1">
+        <label class="block text-xs font-bold text-stone-700">إضافة عنوان</label>
+        <input id="cartCustomerAddress" type="text" placeholder="اكتب عنوان التوصيل (مثال: إربد - الحي / الشارع)..."
           class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" />
       </div>
+
+      <div class="space-y-1">
+        <label class="block text-xs font-bold text-stone-700">ملاحظة إضافية أو قياس (اختياري)</label>
+        <input id="cartCustomerNote" type="text" placeholder="مثال: القياس 4×3 متر..."
+          class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" />
+      </div>
+
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
         <button type="button" onclick="clearCart()"
@@ -639,9 +646,10 @@
         return;
       }
 
-      const loc = currentLang === "ar" ? STORE_LOCATION_AR : STORE_LOCATION_EN;
+         const loc = currentLang === "ar" ? STORE_LOCATION_AR : STORE_LOCATION_EN;
       const custName = (document.getElementById("cartCustomerName")?.value || "").trim();
       const custPhone = (document.getElementById("cartCustomerPhone")?.value || "").trim();
+      const custAddress = (document.getElementById("cartCustomerAddress")?.value || "").trim();
       const generalNote = (document.getElementById("cartCustomerNote")?.value || "").trim();
 
       const lines = cartItems.map((item, i) => {
@@ -652,8 +660,9 @@
       let fullMessage = `مرحباً مؤسسة فلاح الردايدة، أود طلب المنتجات التالية:\n${lines.join("\n")}`;
       if (custName) fullMessage += `\nالاسم: ${custName}`;
       if (custPhone) fullMessage += `\nرقم الهاتف: ${custPhone}`;
+      if (custAddress) fullMessage += `\nعنوان الزبون: ${custAddress}`;
       if (generalNote) fullMessage += `\nملاحظات إضافية: ${generalNote}`;
-      fullMessage += `\nالعنوان: ${loc}`;
+      fullMessage += `\nعنوان المعرض: ${loc}`;
 
       recordContactClick(channel);
 
