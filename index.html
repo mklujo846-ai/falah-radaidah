@@ -512,6 +512,8 @@
     const STORE_LOCATION_AR = "الأردن — إربد، مقابل بلدية إربد الكبرى";
     const STORE_LOCATION_EN = "Jordan — Irbid, Opposite Greater Irbid Municipality";
     const FACEBOOK_URL = "https://www.facebook.com";
+        const APK_DOWNLOAD_URL = "https://github.com/mklujo846-ai/falah-radaideh/releases/latest/download/falah-radaideh.apk";
+
     const ADMIN_EMAIL = "falah@radaideh.com";
     const ADMIN_PASS = "Falah@2026";
     const COLOR_OPTIONS = ["بيج", "رمادي", "كحلي", "بني", "عنابي"];
@@ -618,22 +620,22 @@
       showToast("تم تثبيت التطبيق بنجاح ✓");
     });
 
-    async function installPwaApp() {
-      if (deferredPwaPrompt) {
-        deferredPwaPrompt.prompt();
-        const choice = await deferredPwaPrompt.userChoice;
-        if (choice && choice.outcome === "accepted") {
-          showToast("جاري تثبيت التطبيق ✓");
-        }
-        deferredPwaPrompt = null;
+       function installPwaApp() {
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        showToast("ملف APK يعمل على أندرويد؛ على iPhone اضغط مشاركة ثم إضافة للشاشة الرئيسية");
         return;
       }
 
-      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      if (isIos) {
-        showToast("على iPhone/iPad: اضغط مشاركة ثم (إضافة إلى الشاشة الرئيسية)");
-      } else {
-        showToast("من قائمة المتصفح (⋮) اختر: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية");
+      if (!APK_DOWNLOAD_URL || APK_DOWNLOAD_URL.includes("اسم-الملف")) {
+        showToast("ضع رابط ملف APK المباشر أولاً في APK_DOWNLOAD_URL");
+        return;
+      }
+
+      showToast("جاري تحميل تطبيق APK... فعّل السماح بالتثبيت من المتصفح إذا طُلب");
+      window.open(APK_DOWNLOAD_URL, "_blank", "noopener,noreferrer");
+    }
+
       }
     }
 
