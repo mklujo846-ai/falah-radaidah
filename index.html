@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#451a03" />
+  <link rel="manifest" href="manifest.json" />
   <title>مؤسسة فلاح الردايدة | Falah Al-Radaideh Est.</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     html {
       scroll-behavior: smooth;
@@ -13,88 +15,112 @@
     body {
       font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
-<body id="top" class="bg-stone-50 text-stone-800 min-h-screen flex flex-col">
+<body id="top" class="bg-stone-100 text-stone-800 min-h-screen flex flex-col pb-20 md:pb-6">
 
-  <!-- الشريط العلوي -->
-  <header class="bg-amber-950 text-white shadow-lg sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 id="brandTitle" class="text-xl md:text-2xl font-extrabold text-amber-300">مؤسسة فلاح الردايدة</h1>
-        <p id="brandSubtitle" class="text-xs md:text-sm text-stone-300">سجاد، موكيت، إسفنج، أقمشة، جلود وجلسات عربية</p>
-        <p id="brandLocationTop" class="text-[11px] md:text-xs text-amber-200/90 mt-0.5">
-          الأردن — إربد، مقابل بلدية إربد الكبرى
-        </p>
+  <!-- الشريط العلوي بأسلوب منظم وعصري -->
+  <header class="bg-gradient-to-l from-amber-950 via-stone-900 to-amber-950 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 id="brandTitle" class="text-lg sm:text-2xl font-black text-amber-300 truncate">مؤسسة فلاح الردايدة</h1>
+          <p id="brandSubtitle" class="text-[11px] sm:text-xs text-stone-300 truncate">سجاد، موكيت، إسفنج، أقمشة، جلود وجلسات عربية</p>
+          <p id="brandLocationTop" class="text-[10px] sm:text-xs text-amber-200/90 mt-0.5 truncate">
+            الأردن — إربد، مقابل بلدية إربد الكبرى
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- زر تثبيت التطبيق PWA -->
+          <button id="installAppBtn" type="button" onclick="installPwaApp()"
+            class="bg-emerald-500 hover:bg-emerald-400 text-stone-950 text-xs font-black px-3 py-2 rounded-full shadow transition cursor-pointer active:scale-95">
+            تثبيت التطبيق
+          </button>
+
+          <!-- زر اللغة -->
+          <button id="langBtn" onclick="toggleLanguage()"
+            class="bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-extrabold px-3 py-2 rounded-full transition cursor-pointer">
+            English
+          </button>
+
+          <!-- زر السلة العلوي -->
+          <button id="cartBtn" onclick="openCartModal()"
+            class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-stone-950 text-xs sm:text-sm font-black px-3.5 py-2 rounded-full shadow-md transition inline-flex items-center gap-1.5 cursor-pointer active:scale-95">
+            <span>السلة</span>
+            <span id="cartBadge" class="bg-stone-950 text-amber-300 text-[11px] font-black px-2 py-0.5 rounded-full">0</span>
+          </button>
+
+          <!-- زر الإدارة -->
+          <button id="adminNavBtn" onclick="openAdminModal()"
+            class="bg-amber-300 hover:bg-amber-200 text-stone-950 text-xs font-black px-3.5 py-2 rounded-full shadow transition cursor-pointer active:scale-95">
+            الإدارة
+          </button>
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- زر سلة المشتريات -->
-        <button id="cartBtn" onclick="openCartModal()"
-          class="bg-amber-600 hover:bg-amber-500 text-white text-xs md:text-sm font-extrabold px-3.5 py-2 rounded-lg shadow transition inline-flex items-center gap-1.5 cursor-pointer">
-          <span>سلة المشتريات</span>
-          <span id="cartBadge" class="bg-stone-950 text-amber-300 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
-        </button>
-
-        <!-- زر واتساب -->
+      <!-- صف أزرار التواصل السريع المنظمة -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
         <a id="waBtn" href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')"
-          class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg shadow transition inline-flex items-center gap-1.5">
-          <span>واتساب</span>
+          class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm transition shrink-0">
+          واتساب مباشر
         </a>
-
-        <!-- زر الرسائل -->
-        <a id="smsBtn" href="sms:+962795374311" onclick="recordContactClick('sms')"
-          class="bg-teal-600 hover:bg-teal-500 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg shadow transition inline-flex items-center gap-1.5">
-          <span>رسائل</span>
-        </a>
-
-        <!-- زر اتصال -->
         <a id="callBtn" href="tel:+962795374311" onclick="recordContactClick('call')"
-          class="bg-sky-600 hover:bg-sky-500 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg shadow transition inline-flex items-center gap-1.5">
-          <span>اتصال</span>
+          class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm transition shrink-0">
+          اتصال هاتفي
         </a>
-
-        <!-- زر فيسبوك -->
+        <a id="smsBtn" href="sms:+962795374311" onclick="recordContactClick('sms')"
+          class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm transition shrink-0">
+          رسالة نصية
+        </a>
         <a id="fbBtn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('facebook')"
-          class="bg-blue-600 hover:bg-blue-500 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg shadow transition inline-flex items-center gap-1.5">
-          <span>فيسبوك</span>
+          class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm transition shrink-0">
+          فيسبوك
         </a>
-
-        <!-- زر اللغة -->
-        <button id="langBtn" onclick="toggleLanguage()"
-          class="bg-amber-800 hover:bg-amber-700 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg transition cursor-pointer">
-          English
-        </button>
-
-        <!-- زر الإدارة -->
-        <button id="adminNavBtn" onclick="openAdminModal()"
-          class="bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs md:text-sm font-extrabold px-4 py-2 rounded-lg shadow transition cursor-pointer">
-          دخول الإدارة
-        </button>
+        <a href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%84%D8%AF%D9%8A%D8%A9+%D8%A5%D8%B1%D8%A8%D8%AF+%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86" target="_blank" rel="noopener noreferrer"
+          class="bg-white/15 hover:bg-white/25 text-amber-200 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition shrink-0">
+          موقع المعرض
+        </a>
       </div>
     </div>
   </header>
   <!-- المحتوى الرئيسي -->
-  <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 flex-1">
+
+    <!-- شريط ساعات الدوام وحالة المعرض -->
+    <div id="hoursBanner" class="mb-4 bg-white border border-stone-200 rounded-2xl px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 font-extrabold text-stone-800">
+        <span id="openStatusBadge" class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-black">مفتوح الآن</span>
+        <span id="workingHoursText">الدوام اليومي: 10:00 صباحاً — 10:00 مساءً</span>
+      </div>
+      <span class="text-stone-500 font-bold">إربد — مقابل بلدية إربد الكبرى</span>
+    </div>
 
     <!-- شريط حالة الإدارة عند تسجيل الدخول -->
-    <div id="adminBanner" class="hidden mb-6 bg-amber-100 border border-amber-300 text-amber-950 rounded-2xl p-4 space-y-3">
+    <div id="adminBanner" class="hidden mb-5 bg-amber-100 border border-amber-300 text-amber-950 rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="font-bold text-sm flex flex-wrap items-center gap-3">
+        <div class="font-bold text-sm flex flex-wrap items-center gap-2">
           <span>وضع الإدارة مفعل — الزوار: <span id="visitorsCount" class="bg-amber-950 text-amber-300 px-2.5 py-0.5 rounded-full font-extrabold">0</span></span>
           <span>طلبات/تواصل: <span id="ordersClicksCount" class="bg-emerald-900 text-emerald-200 px-2.5 py-0.5 rounded-full font-extrabold">0</span></span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="openProductFormModal()"
-            class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition cursor-pointer">
+            class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-extrabold px-4 py-2 rounded-full transition cursor-pointer">
             + إضافة منتج
           </button>
           <button onclick="resetStats()"
-            class="bg-stone-700 hover:bg-stone-600 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg transition cursor-pointer">
+            class="bg-stone-700 hover:bg-stone-600 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
             إصفار الإحصائيات
           </button>
           <button onclick="logoutAdmin()"
-            class="bg-red-700 hover:bg-red-600 text-white text-xs md:text-sm font-bold px-3 py-2 rounded-lg transition cursor-pointer">
+            class="bg-red-700 hover:bg-red-600 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
             خروج
           </button>
         </div>
@@ -104,106 +130,170 @@
     </div>
 
     <!-- شريط عرض تصفية البضاعة -->
-    <div class="mb-5 bg-gradient-to-l from-red-700 to-amber-900 text-white rounded-2xl px-4 py-3 shadow flex flex-wrap items-center justify-between gap-2">
-      <div class="text-xs md:text-sm font-extrabold">
+    <div class="mb-4 bg-gradient-to-l from-red-600 via-orange-600 to-amber-800 text-white rounded-2xl px-4 py-3 shadow flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs md:text-sm font-black">
         عروض وتصفية البضاعة متوفرة الآن — أسعار مميزة حتى نفاد الكمية
       </div>
       <button type="button" onclick="filterProducts('clearance')"
-        class="bg-white hover:bg-amber-100 text-red-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition cursor-pointer">
-        تصفح تصفية البضاعة
+        class="bg-white hover:bg-amber-100 text-red-700 text-xs font-black px-4 py-1.5 rounded-full shadow-sm transition cursor-pointer active:scale-95">
+        تصفح التصفية الآن
       </button>
     </div>
 
-    <!-- شريط البحث السريع والترتيب -->
-    <div class="max-w-3xl mx-auto mb-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+    <!-- شريط البحث والترتيب بأسلوب التطبيقات الحديثة -->
+    <div class="max-w-4xl mx-auto mb-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
       <div class="relative flex-1 flex items-center">
         <input id="searchInput" type="search" oninput="handleSearchInput(event)"
-          placeholder="ابحث عن منتج (مثال: سجاد، موكيت، إسفنج، أقمشة، جلود، تصفية...)"
-          class="w-full bg-white border border-stone-300 focus:border-amber-700 rounded-full px-5 py-2.5 text-sm shadow-sm focus:outline-none" />
+          placeholder="ابحث في مؤسسة فلاح الردايدة (سجاد، موكيت، إسفنج، أقمشة، جلود...)"
+          class="w-full bg-white border-2 border-amber-900/20 focus:border-orange-500 rounded-full px-5 py-2.5 text-sm shadow-sm focus:outline-none" />
         <button id="clearSearchBtn" type="button" onclick="clearSearch()"
-          class="hidden absolute left-3 text-xs font-bold bg-stone-200 hover:bg-stone-300 text-stone-700 px-2.5 py-1 rounded-full cursor-pointer">
+          class="hidden absolute left-3 text-xs font-bold bg-stone-200 hover:bg-stone-300 text-stone-700 px-3 py-1 rounded-full cursor-pointer">
           مسح
         </button>
       </div>
 
       <select id="sortSelect" onchange="handleSortChange(event)"
-        class="bg-white border border-stone-300 focus:border-amber-700 rounded-full px-4 py-2.5 text-sm font-bold text-stone-800 shadow-sm focus:outline-none cursor-pointer">
+        class="bg-white border-2 border-stone-200 focus:border-orange-500 rounded-full px-4 py-2.5 text-xs sm:text-sm font-extrabold text-stone-800 shadow-sm focus:outline-none cursor-pointer">
         <option value="default">ترتيب: الافتراضي</option>
-        <option value="price-asc">السعر: الأقل إلى الأعلى</option>
-        <option value="price-desc">السعر: الأعلى إلى الأقل</option>
+        <option value="price-asc">السعر: الأقل للأعلى</option>
+        <option value="price-desc">السعر: الأعلى للأقل</option>
       </select>
     </div>
 
-    <!-- أزرار التصنيفات وتصفية البضاعة -->
-    <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-8">
-      <button onclick="filterProducts('all')" data-cat="all" class="cat-btn bg-amber-900 text-white text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">الكل</button>
-      <button onclick="filterProducts('sajjad')" data-cat="sajjad" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">سجاد</button>
-      <button onclick="filterProducts('moket')" data-cat="moket" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">موكيت</button>
-      <button onclick="filterProducts('sponge')" data-cat="sponge" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">إسفنج</button>
-      <button onclick="filterProducts('fabrics')" data-cat="fabrics" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">الأقمشة</button>
-      <button onclick="filterProducts('leather')" data-cat="leather" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">الجلود</button>
-      <button onclick="filterProducts('majlis')" data-cat="majlis" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">جلسات عربية</button>
-      <button onclick="filterProducts('clearance')" data-cat="clearance" class="cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer">تصفية البضاعة</button>
+    <!-- شريط التصنيفات الأفقي المرن -->
+    <div id="categoryFilters" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar py-1 mb-6">
+      <button onclick="filterProducts('all')" data-cat="all" class="cat-btn bg-orange-600 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full shadow-sm transition cursor-pointer shrink-0">الكل</button>
+      <button onclick="filterProducts('sajjad')" data-cat="sajjad" class="cat-btn bg-white hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0">سجاد</button>
+      <button onclick="filterProducts('moket')" data-cat="moket" class="cat-btn bg-white hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0">موكيت</button>
+      <button onclick="filterProducts('sponge')" data-cat="sponge" class="cat-btn bg-white hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0">إسفنج</button>
+      <button onclick="filterProducts('fabrics')" data-cat="fabrics" class="cat-btn bg-white hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0">الأقمشة</button>
+      <button onclick="filterProducts('leather')" data-cat="leather" class="cat-btn bg-white hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0">الجلود</button>
+      <button onclick="filterProducts('majlis')" data-cat="majlis" class="cat-btn bg-white hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0">جلسات عربية</button>
+      <button onclick="filterProducts('clearance')" data-cat="clearance" class="cat-btn bg-white hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0">تصفية البضاعة</button>
     </div>
     <!-- حالة التحميل / المنتجات -->
     <div id="statusMessage" class="text-center py-12 text-stone-600 font-bold text-lg">
       جاري تحميل المنتجات...
     </div>
 
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- قسم أعمالنا وصور من المعرض -->
+    <section id="gallerySection" class="mt-10 bg-white border border-stone-200 rounded-3xl p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-stone-900">أعمالنا وصور من المعرض</h2>
+          <p class="text-xs text-stone-500 font-semibold">نماذج سريعة من السجاد، الموكيت، الإسفنج، الأقمشة والجلود والجلسات العربية</p>
+        </div>
+        <a href="https://wa.me/962795374311?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%88%D8%B1%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D9%88%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6"
+          target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')"
+          class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition">
+          اطلب صور أكثر
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-gradient-to-br from-amber-900 to-stone-800 text-white p-4 flex flex-col justify-between min-h-[115px]">
+          <span class="text-[11px] font-extrabold text-amber-300">جلسات عربية</span>
+          <div>
+            <div class="font-black text-sm">تفصيل وتنجيد جلسات</div>
+            <div class="text-[11px] text-stone-300">مساند وإسفنج عالي الكثافة</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-orange-700 to-amber-900 text-white p-4 flex flex-col justify-between min-h-[115px]">
+          <span class="text-[11px] font-extrabold text-amber-200">موكيت وسجاد</span>
+          <div>
+            <div class="font-black text-sm">تغطية صالونات وغرف</div>
+            <div class="text-[11px] text-amber-100/90">قياسات دقيقة وألوان ثابتة</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-stone-800 to-stone-950 text-white p-4 flex flex-col justify-between min-h-[115px]">
+          <span class="text-[11px] font-extrabold text-orange-300">أقمشة وجلود</span>
+          <div>
+            <div class="font-black text-sm">خامات تنجيد متنوعة</div>
+            <div class="text-[11px] text-stone-300">مناسبة للمنازل والضيافة</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-red-700 to-orange-700 text-white p-4 flex flex-col justify-between min-h-[115px]">
+          <span class="text-[11px] font-extrabold text-amber-200">تصفية البضاعة</span>
+          <div>
+            <div class="font-black text-sm">عروض وتصفيات مستمرة</div>
+            <div class="text-[11px] text-red-100">أسعار منافسة حتى نفاد الكمية</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- بطاقة الموقع والتواصل -->
-    <section class="mt-12 bg-white border border-stone-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <section class="mt-6 bg-white border border-stone-200 rounded-3xl p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div class="space-y-1">
-        <h2 id="storeInfoTitle" class="text-lg font-extrabold text-stone-900">موقع المعرض والتواصل المباشر</h2>
-        <p id="storeAddressText" class="text-sm text-stone-700 font-semibold">
+        <h2 id="storeInfoTitle" class="text-base sm:text-lg font-black text-stone-900">موقع المعرض والتواصل المباشر</h2>
+        <p id="storeAddressText" class="text-xs sm:text-sm text-stone-700 font-semibold">
           العنوان: الأردن — إربد، مقابل بلدية إربد الكبرى
         </p>
-        <p id="storePhoneText" class="text-sm text-stone-600">
+        <p id="storePhoneText" class="text-xs sm:text-sm text-stone-600">
           هاتف / واتساب / رسائل: +962 7 9537 4311
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
         <a href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%84%D8%AF%D9%8A%D8%A9+%D8%A5%D8%B1%D8%A8%D8%AF+%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86" target="_blank" rel="noopener noreferrer"
-          class="bg-amber-900 hover:bg-amber-800 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition">
+          class="bg-amber-900 hover:bg-amber-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-full text-center transition">
           فتح الخريطة
         </a>
         <button type="button" onclick="copyStoreAddress()"
-          class="bg-stone-700 hover:bg-stone-600 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition cursor-pointer">
+          class="bg-stone-700 hover:bg-stone-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-full text-center transition cursor-pointer">
           نسخ العنوان
         </button>
         <button type="button" onclick="openCartModal()"
-          class="bg-amber-600 hover:bg-amber-500 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition cursor-pointer">
+          class="bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-full text-center transition cursor-pointer">
           عرض السلة
         </button>
         <a href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')"
-          class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition">
+          class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-full text-center transition">
           راسلنا واتساب
         </a>
         <a href="sms:+962795374311" onclick="recordContactClick('sms')"
-          class="bg-teal-600 hover:bg-teal-500 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition">
-          إرسال رسالة نصية
+          class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-full text-center transition">
+          رسالة نصية
         </a>
         <a href="tel:+962795374311" onclick="recordContactClick('call')"
-          class="bg-sky-600 hover:bg-sky-500 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg transition">
+          class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-full text-center transition">
           اتصال هاتفي
         </a>
       </div>
     </section>
   </main>
-
   <!-- إشعار سريع أسفل الشاشة -->
-  <div id="toastBanner" class="hidden fixed bottom-16 right-5 z-50 bg-stone-900 text-amber-200 border border-amber-500/40 text-xs md:text-sm font-bold px-4 py-2.5 rounded-xl shadow-xl"></div>
+  <div id="toastBanner" class="hidden fixed bottom-20 right-4 z-50 bg-stone-900 text-amber-200 border border-amber-500/40 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xl"></div>
 
-  <!-- زر العودة للأعلى -->
+  <!-- شريط سفلي للتنقل السريع على الهاتف بأسلوب Temu -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-stone-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] grid grid-cols-4 py-1.5 px-2 text-center">
+    <a href="#top" onclick="filterProducts('all')" class="flex flex-col items-center justify-center py-1 text-[11px] font-extrabold text-stone-700 hover:text-orange-600">
+      <span>الرئيسية</span>
+    </a>
+    <button type="button" onclick="filterProducts('clearance')" class="flex flex-col items-center justify-center py-1 text-[11px] font-extrabold text-red-600 cursor-pointer">
+      <span>التصفية</span>
+    </button>
+    <button type="button" onclick="openCartModal()" class="flex flex-col items-center justify-center py-1 text-[11px] font-extrabold text-orange-600 cursor-pointer">
+      <span>السلة (<span id="bottomCartBadge">0</span>)</span>
+    </button>
+    <a href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')" class="flex flex-col items-center justify-center py-1 text-[11px] font-extrabold text-emerald-700">
+      <span>واتساب</span>
+    </a>
+  </nav>
+
+  <!-- زر العودة للأعلى للشاشات الكبيرة -->
   <a href="#top" aria-label="العودة للأعلى"
-    class="fixed bottom-5 left-5 z-30 bg-amber-900 hover:bg-amber-800 text-white text-xs font-extrabold px-3.5 py-2.5 rounded-full shadow-lg transition">
+    class="hidden md:inline-flex fixed bottom-5 left-5 z-30 bg-amber-900 hover:bg-amber-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-full shadow-lg transition">
     ↑ للأعلى
   </a>
 
   <!-- تذييل الصفحة -->
-  <footer class="bg-stone-900 text-stone-300 text-center py-5 text-xs md:text-sm mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 px-4">
+  <footer class="bg-stone-900 text-stone-300 text-center py-5 text-xs md:text-sm mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 px-4">
     <span>مؤسسة فلاح الردايدة — الأردن، إربد، مقابل بلدية إربد الكبرى</span>
     <span class="hidden sm:inline">|</span>
     <a href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')" class="text-emerald-400 hover:text-emerald-300 underline font-bold">
@@ -218,74 +308,78 @@
       صفحتنا على فيسبوك
     </a>
   </footer>
-  <!-- نافذة سلة المشتريات -->
+  <!-- نافذة سلة المشتريات (مع حقل إضافة عنوان وزر موقعي GPS) -->
   <div id="cartModal" onclick="closeCartModal()" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 my-auto">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b pb-3">
-        <h2 class="text-lg font-extrabold text-stone-900">سلة المشتريات</h2>
-        <button onclick="closeCartModal()" class="text-stone-500 hover:text-stone-800 font-bold text-2xl leading-none cursor-pointer">&times;</button>
+        <h2 class="text-lg font-black text-stone-900">سلة المشتريات</h2>
+        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xl leading-none cursor-pointer">&times;</button>
       </div>
 
-      <div id="cartItemsContainer" class="space-y-3 max-h-72 overflow-y-auto"></div>
+      <div id="cartItemsContainer" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t">
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">اسم الزبون (اختياري)</label>
           <input id="cartCustomerName" type="text" placeholder="اكتب اسمك..."
-            class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" />
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
         </div>
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">رقم الهاتف (اختياري)</label>
           <input id="cartCustomerPhone" type="tel" placeholder="07..."
-            class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" />
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
         </div>
       </div>
 
-           <div class="space-y-1">
-        <label class="block text-xs font-bold text-stone-700">إضافة عنوان</label>
-        <input id="cartCustomerAddress" type="text" placeholder="اكتب عنوان التوصيل (مثال: إربد - الحي / الشارع)..."
-          class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" />
+      <div class="space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <label class="block text-xs font-extrabold text-amber-950">إضافة عنوان</label>
+          <button type="button" onclick="detectCustomerGps()"
+            class="bg-sky-100 hover:bg-sky-200 text-sky-900 text-[11px] font-extrabold px-3 py-1 rounded-full transition cursor-pointer">
+            موقعي GPS
+          </button>
+        </div>
+        <input id="cartCustomerAddress" type="text" placeholder="اكتب عنوان التوصيل أو اضغط موقعي GPS..."
+          class="w-full border-2 border-amber-300 bg-amber-50/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
       </div>
 
       <div class="space-y-1">
         <label class="block text-xs font-bold text-stone-700">ملاحظة إضافية أو قياس (اختياري)</label>
         <input id="cartCustomerNote" type="text" placeholder="مثال: القياس 4×3 متر..."
-          class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" />
+          class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
       </div>
 
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
         <button type="button" onclick="clearCart()"
-          class="bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold px-3 py-2 rounded-lg transition cursor-pointer">
+          class="bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-extrabold px-3 py-2.5 rounded-full transition cursor-pointer">
           تفريغ السلة
         </button>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="sendCartOrder('whatsapp')"
-            class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm font-extrabold px-4 py-2 rounded-lg transition cursor-pointer">
-            إرسال الطلب واتساب
-          </button>
-          <button type="button" onclick="sendCartOrder('sms')"
-            class="bg-teal-600 hover:bg-teal-500 text-white text-xs md:text-sm font-extrabold px-4 py-2 rounded-lg transition cursor-pointer">
-            إرسال برسالة نصية
-          </button>
-        </div>
+        <button type="button" onclick="sendCartOrder('whatsapp')"
+          class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer">
+          إرسال واتساب
+        </button>
+
+        <button type="button" onclick="sendCartOrder('sms')"
+          class="bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer">
+          إرسال رسالة
+        </button>
       </div>
     </div>
   </div>
 
   <!-- نافذة تكبير الصورة والتنقل بينها -->
   <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-stone-950 border border-stone-700 rounded-2xl max-w-2xl w-full p-4 space-y-3 text-white shadow-2xl">
+    <div onclick="event.stopPropagation()" class="bg-stone-950 border border-stone-700 rounded-3xl max-w-2xl w-full p-4 space-y-3 text-white shadow-2xl">
       <div class="flex items-center justify-between gap-2">
         <span id="lightboxTitle" class="font-extrabold text-sm md:text-base text-amber-300"></span>
         <div class="flex items-center gap-2">
           <span id="lightboxCounter" class="text-xs font-bold text-stone-300"></span>
-          <button onclick="closeLightbox()" class="text-stone-300 hover:text-white text-2xl font-bold leading-none cursor-pointer">&times;</button>
+          <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
         </div>
       </div>
       <div class="relative flex items-center justify-center">
-        <img id="lightboxImg" src="" alt="صورة المنتج" class="w-full max-h-[70vh] object-contain rounded-xl bg-black" />
+        <img id="lightboxImg" src="" alt="صورة المنتج" class="w-full max-h-[70vh] object-contain rounded-2xl bg-black" />
         <button id="lightboxPrevBtn" type="button" onclick="stepLightbox(-1)"
           class="hidden absolute right-2 bg-black/70 hover:bg-black/90 text-white font-bold w-9 h-9 rounded-full cursor-pointer">›</button>
         <button id="lightboxNextBtn" type="button" onclick="stepLightbox(1)"
@@ -293,39 +387,39 @@
       </div>
     </div>
   </div>
-
   <!-- نافذة تسجيل دخول الإدارة -->
   <div id="adminLoginModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b pb-3">
-        <h2 class="text-lg font-extrabold text-stone-900">تسجيل دخول الإدارة</h2>
-        <button onclick="closeAdminModal()" class="text-stone-500 hover:text-stone-800 font-bold text-xl cursor-pointer">&times;</button>
+        <h2 class="text-lg font-black text-stone-900">تسجيل دخول الإدارة</h2>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xl cursor-pointer">&times;</button>
       </div>
 
       <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-4">
         <div>
           <label class="block text-sm font-bold mb-1">البريد الإلكتروني</label>
           <input id="adminEmail" type="email" required value="falah@radaideh.com"
-            class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" />
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
         </div>
         <div>
           <label class="block text-sm font-bold mb-1">كلمة المرور</label>
           <input id="adminPassword" type="password" required placeholder="أدخل كلمة المرور"
-            class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" />
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
         </div>
         <p id="loginError" class="hidden text-red-600 text-xs font-bold"></p>
-        <button type="submit" class="w-full bg-amber-900 hover:bg-amber-800 text-white font-bold py-2.5 rounded-lg transition cursor-pointer">
+        <button type="submit" class="w-full bg-amber-900 hover:bg-amber-800 text-white font-extrabold py-2.5 rounded-full transition cursor-pointer">
           دخول
         </button>
       </form>
     </div>
   </div>
+
   <!-- نافذة إضافة / تعديل منتج -->
   <div id="productFormModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 my-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b pb-3">
-        <h2 id="productModalTitle" class="text-lg font-extrabold text-stone-900">إضافة منتج جديد</h2>
-        <button onclick="closeProductFormModal()" class="text-stone-500 hover:text-stone-800 font-bold text-xl cursor-pointer">&times;</button>
+        <h2 id="productModalTitle" class="text-lg font-black text-stone-900">إضافة منتج جديد</h2>
+        <button onclick="closeProductFormModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xl cursor-pointer">&times;</button>
       </div>
 
       <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-3">
@@ -335,19 +429,19 @@
         <div>
           <label class="block text-sm font-bold mb-1">اسم المنتج</label>
           <input id="prodName" type="text" required placeholder="مثال: سجادة تركية فاخرة"
-            class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" />
         </div>
 
         <div>
           <label class="block text-sm font-bold mb-1">السعر</label>
           <input id="prodPrice" type="text" required placeholder="مثال: 45 دينار"
-            class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-sm font-bold mb-1">التصنيف</label>
-            <select id="prodCategory" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <select id="prodCategory" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white">
               <option value="sajjad">سجاد</option>
               <option value="moket">موكيت</option>
               <option value="sponge">إسفنج</option>
@@ -360,7 +454,7 @@
 
           <div>
             <label class="block text-sm font-bold mb-1">حالة التوفر</label>
-            <select id="prodAvailability" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <select id="prodAvailability" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white">
               <option value="available">متوفر</option>
               <option value="limited">كمية محدودة</option>
               <option value="custom">تفصيل حسب الطلب</option>
@@ -371,23 +465,23 @@
         <div>
           <label class="block text-sm font-bold mb-1">اختيار صورة أو أكثر من الجهاز أو التلفون</label>
           <input id="prodFile" type="file" accept="image/*" multiple onchange="handleFileSelect(event)"
-            class="w-full border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs bg-stone-50" />
+            class="w-full border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs bg-stone-50" />
         </div>
 
         <div>
           <label class="block text-sm font-bold mb-1">إضافة رابط صورة مباشر (اختياري)</label>
           <div class="flex gap-2">
             <input id="prodImageUrl" type="url" placeholder="https://..."
-              class="flex-1 border border-stone-300 rounded-lg px-3 py-2 text-sm" />
+              class="flex-1 border border-stone-300 rounded-xl px-3 py-2 text-sm" />
             <button type="button" onclick="addImageUrlToList()"
-              class="bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer shrink-0">
+              class="bg-stone-800 hover:bg-stone-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer shrink-0">
               + إضافة رابط
             </button>
           </div>
         </div>
 
         <!-- معاينة الصور المتعددة -->
-        <div id="imagePreviewBox" class="hidden border border-stone-200 rounded-xl p-2.5 bg-stone-50 space-y-2">
+        <div id="imagePreviewBox" class="hidden border border-stone-200 rounded-2xl p-2.5 bg-stone-50 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-stone-700">صور المنتج (<span id="imagesCountLabel">0</span>)</span>
             <button type="button" onclick="clearProductImages()" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">
@@ -400,11 +494,11 @@
         <div>
           <label class="block text-sm font-bold mb-1">الوصف</label>
           <textarea id="prodDesc" rows="2" placeholder="وصف مختصر للمنتج..."
-            class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm"></textarea>
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm"></textarea>
         </div>
 
         <button id="saveProdBtn" type="submit"
-          class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-lg transition cursor-pointer">
+          class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold py-2.5 rounded-full transition cursor-pointer">
           حفظ المنتج
         </button>
       </form>
@@ -419,6 +513,7 @@
     const FACEBOOK_URL = "https://www.facebook.com";
     const ADMIN_EMAIL = "falah@radaideh.com";
     const ADMIN_PASS = "Falah@2026";
+    const COLOR_OPTIONS = ["بيج", "رمادي", "كحلي", "بني", "عنابي"];
 
     const DEFAULT_PRODUCTS = [
       {
@@ -501,10 +596,51 @@
     let currentLang = "ar";
     let currentImagesList = [];
     let cardImageIndices = {};
+    let selectedColors = {};
     let totalOrdersClicks = 0;
     let cartItems = [];
     let lightboxGallery = { images: [], index: 0, title: "" };
     let toastTimer = null;
+    let deferredPwaPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const installBtn = document.getElementById("installAppBtn");
+      if (installBtn) installBtn.classList.remove("hidden");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPwaPrompt = null;
+      const installBtn = document.getElementById("installAppBtn");
+      if (installBtn) installBtn.classList.add("hidden");
+      showToast("تم تثبيت التطبيق بنجاح ✓");
+    });
+
+    async function installPwaApp() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("جاري تثبيت التطبيق ✓");
+        }
+        deferredPwaPrompt = null;
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        showToast("على iPhone/iPad: اضغط مشاركة ثم (إضافة إلى الشاشة الرئيسية)");
+      } else {
+        showToast("من قائمة المتصفح (⋮) اختر: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية");
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
 
     try {
       const savedCart = JSON.parse(localStorage.getItem("falah_cart_v1") || "[]");
@@ -515,6 +651,76 @@
     document.getElementById("waBtn").href = `https://wa.me/${WHATSAPP_NUMBER}`;
     document.getElementById("smsBtn").href = `sms:${SMS_NUMBER}`;
     document.getElementById("callBtn").href = `tel:${SMS_NUMBER}`;
+
+    function updateStoreHoursStatus() {
+      const badge = document.getElementById("openStatusBadge");
+      const hoursText = document.getElementById("workingHoursText");
+      if (hoursText) {
+        hoursText.textContent = currentLang === "ar"
+          ? "الدوام اليومي: 10:00 صباحاً — 10:00 مساءً"
+          : "Daily Hours: 10:00 AM — 10:00 PM";
+      }
+      if (!badge) return;
+      const hour = new Date().getHours();
+      const isOpen = hour >= 10 && hour < 22;
+      if (isOpen) {
+        badge.textContent = currentLang === "ar" ? "مفتوح الآن" : "Open Now";
+        badge.className = "bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-black";
+      } else {
+        badge.textContent = currentLang === "ar" ? "خارج أوقات الدوام" : "Closed Now";
+        badge.className = "bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full font-black";
+      }
+    }
+
+    function selectProductColor(productId, colorName) {
+      selectedColors[productId] = colorName;
+      renderProducts();
+    }
+
+    function calculateAreaEstimate(productId, priceStr) {
+      const lenEl = document.getElementById(`len-input-${productId}`);
+      const widEl = document.getElementById(`wid-input-${productId}`);
+      const outEl = document.getElementById(`calc-result-${productId}`);
+      if (!outEl) return;
+
+      const l = parseFloat(lenEl?.value || "");
+      const w = parseFloat(widEl?.value || "");
+      if (l > 0 && w > 0) {
+        const area = Number((l * w).toFixed(2));
+        const unitPrice = parsePriceValue(priceStr);
+        if (unitPrice !== Number.MAX_SAFE_INTEGER) {
+          const estTotal = Number((area * unitPrice).toFixed(2));
+          outEl.textContent = `المساحة: ${area} م² — التقدير: ${estTotal} دينار`;
+        } else {
+          outEl.textContent = `المساحة: ${area} م²`;
+        }
+      } else {
+        outEl.textContent = "";
+      }
+    }
+
+    function detectCustomerGps() {
+      const addrInput = document.getElementById("cartCustomerAddress");
+      if (!navigator.geolocation) {
+        showToast("المتصفح لا يدعم تحديد الموقع GPS.");
+        return;
+      }
+      showToast("جاري تحديد موقعك...");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          const mapsLink = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+          if (addrInput) {
+            const currentVal = addrInput.value.trim();
+            addrInput.value = currentVal ? `${currentVal} (${mapsLink})` : mapsLink;
+          }
+          showToast("تم إضافة رابط موقعك GPS ✓");
+        },
+        () => {
+          showToast("تعذر الوصول للموقع، يمكنك كتابة العنوان يدوياً.");
+        }
+      );
+    }
 
     function showToast(msg) {
       const toast = document.getElementById("toastBanner");
@@ -539,7 +745,6 @@
         showToast(loc);
       }
     }
-
     function saveCartToStorage() {
       try {
         localStorage.setItem("falah_cart_v1", JSON.stringify(cartItems));
@@ -549,8 +754,10 @@
 
     function updateCartBadge() {
       const badge = document.getElementById("cartBadge");
+      const bottomBadge = document.getElementById("bottomCartBadge");
       const totalQty = cartItems.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
       if (badge) badge.textContent = totalQty;
+      if (bottomBadge) bottomBadge.textContent = totalQty;
     }
 
     function addToCart(productId) {
@@ -558,7 +765,21 @@
       if (!prod) return;
 
       const sizeInput = document.getElementById(`size-input-${productId}`);
-      const noteVal = sizeInput ? sizeInput.value.trim() : "";
+      const lenVal = parseFloat(document.getElementById(`len-input-${productId}`)?.value || "");
+      const widVal = parseFloat(document.getElementById(`wid-input-${productId}`)?.value || "");
+      const colorVal = selectedColors[productId] || "";
+
+      const parts = [];
+      if (lenVal > 0 && widVal > 0) {
+        parts.push(`قياس ${lenVal}×${widVal} (${Number((lenVal * widVal).toFixed(2))} م²)`);
+      }
+      if (sizeInput && sizeInput.value.trim()) {
+        parts.push(sizeInput.value.trim());
+      }
+      if (colorVal) {
+        parts.push(`اللون: ${colorVal}`);
+      }
+      const noteVal = parts.join(" | ");
 
       const existingIdx = cartItems.findIndex(
         (item) => item.id === productId && (item.note || "") === noteVal
@@ -621,20 +842,20 @@
       }
 
       container.innerHTML = cartItems.map((item, idx) => `
-        <div class="border border-stone-200 rounded-xl p-3 bg-stone-50 flex items-center justify-between gap-3">
+        <div class="border border-stone-200 rounded-2xl p-3 bg-stone-50 flex items-center justify-between gap-3">
           <div class="space-y-0.5">
             <div class="font-extrabold text-sm text-stone-900">${item.name}</div>
-            <div class="text-xs font-bold text-amber-900">${item.price}</div>
-            ${item.note ? `<div class="text-xs text-stone-600">القياس/الملاحظة: ${item.note}</div>` : ""}
+            <div class="text-xs font-black text-orange-600">${item.price}</div>
+            ${item.note ? `<div class="text-xs text-stone-600">${item.note}</div>` : ""}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="updateCartQty(${idx}, -1)"
-              class="w-7 h-7 rounded-lg bg-stone-200 hover:bg-stone-300 font-extrabold text-sm cursor-pointer">-</button>
-            <span class="px-2 text-sm font-extrabold">${item.qty}</span>
+              class="w-7 h-7 rounded-full bg-stone-200 hover:bg-stone-300 font-extrabold text-sm cursor-pointer">-</button>
+            <span class="px-2 text-sm font-black">${item.qty}</span>
             <button type="button" onclick="updateCartQty(${idx}, 1)"
-              class="w-7 h-7 rounded-lg bg-stone-200 hover:bg-stone-300 font-extrabold text-sm cursor-pointer">+</button>
+              class="w-7 h-7 rounded-full bg-stone-200 hover:bg-stone-300 font-extrabold text-sm cursor-pointer">+</button>
             <button type="button" onclick="removeCartItem(${idx})"
-              class="mr-1 px-2 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">حذف</button>
+              class="mr-1 px-2.5 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">حذف</button>
           </div>
         </div>
       `).join("");
@@ -646,14 +867,14 @@
         return;
       }
 
-         const loc = currentLang === "ar" ? STORE_LOCATION_AR : STORE_LOCATION_EN;
+      const loc = currentLang === "ar" ? STORE_LOCATION_AR : STORE_LOCATION_EN;
       const custName = (document.getElementById("cartCustomerName")?.value || "").trim();
       const custPhone = (document.getElementById("cartCustomerPhone")?.value || "").trim();
       const custAddress = (document.getElementById("cartCustomerAddress")?.value || "").trim();
       const generalNote = (document.getElementById("cartCustomerNote")?.value || "").trim();
 
       const lines = cartItems.map((item, i) => {
-        const notePart = item.note ? ` | قياس/ملاحظة: ${item.note}` : "";
+        const notePart = item.note ? ` | ${item.note}` : "";
         return `${i + 1}. ${item.name} (${item.price}) × ${item.qty}${notePart}`;
       });
 
@@ -696,23 +917,27 @@
         custom: { ar: "تفصيل حسب الطلب", en: "Custom Order", cls: "bg-sky-100 text-sky-800" }
       };
       const info = labels[status] || labels.available;
-      return `<span class="${info.cls} text-[11px] font-bold px-2 py-0.5 rounded-full">${currentLang === "ar" ? info.ar : info.en}</span>`;
+      return `<span class="${info.cls} text-[11px] font-bold px-2.5 py-0.5 rounded-full">${currentLang === "ar" ? info.ar : info.en}</span>`;
     }
 
     function getWhatsappProductLink(product) {
       const sizeInput = document.getElementById(`size-input-${product.id}`);
+      const colorVal = selectedColors[product.id] || "";
       const noteVal = sizeInput ? sizeInput.value.trim() : "";
       const loc = currentLang === "ar" ? STORE_LOCATION_AR : STORE_LOCATION_EN;
-      const notePart = noteVal ? ` | القياس/الملاحظة: ${noteVal}` : "";
+      const extras = [colorVal ? `اللون: ${colorVal}` : "", noteVal].filter(Boolean).join(" | ");
+      const notePart = extras ? ` | ${extras}` : "";
       const text = `مرحباً، أود الاستفسار/الطلب عن المنتج: ${product.name || ""} (${product.price || ""})${notePart} - الموقع: ${loc}`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     }
 
     function getSmsProductLink(product) {
       const sizeInput = document.getElementById(`size-input-${product.id}`);
+      const colorVal = selectedColors[product.id] || "";
       const noteVal = sizeInput ? sizeInput.value.trim() : "";
       const loc = currentLang === "ar" ? STORE_LOCATION_AR : STORE_LOCATION_EN;
-      const notePart = noteVal ? ` | القياس/الملاحظة: ${noteVal}` : "";
+      const extras = [colorVal ? `اللون: ${colorVal}` : "", noteVal].filter(Boolean).join(" | ");
+      const notePart = extras ? ` | ${extras}` : "";
       const text = `مرحباً، أود الاستفسار/الطلب عن المنتج: ${product.name || ""} (${product.price || ""})${notePart} - ${loc}`;
       return `sms:${SMS_NUMBER}?body=${encodeURIComponent(text)}`;
     }
@@ -840,7 +1065,7 @@
       const cats = ["sajjad", "moket", "sponge", "fabrics", "leather", "majlis", "clearance"];
       box.innerHTML = cats.map((cat) => {
         const count = allProducts.filter((p) => p.category === cat).length;
-        return `<span class="bg-white border border-amber-200 px-2.5 py-1 rounded-lg">${getCategoryLabel(cat)}: ${count}</span>`;
+        return `<span class="bg-white border border-amber-200 px-2.5 py-1 rounded-full">${getCategoryLabel(cat)}: ${count}</span>`;
       }).join("");
     }
 
@@ -882,10 +1107,10 @@
 
       box.classList.remove("hidden");
       list.innerHTML = currentImagesList.map((src, idx) => `
-        <div class="relative group border border-stone-200 rounded-lg overflow-hidden bg-white">
+        <div class="relative group border border-stone-200 rounded-xl overflow-hidden bg-white">
           <img src="${src}" alt="صورة ${idx + 1}" class="w-full h-20 object-cover" />
           <button type="button" onclick="removePreviewImageAt(${idx})"
-            class="absolute top-1 left-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded cursor-pointer">
+            class="absolute top-1 left-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full cursor-pointer">
             &times;
           </button>
         </div>
@@ -951,10 +1176,10 @@
       if (isAdmin) {
         banner.classList.remove("hidden");
         updateCategoryCountsSummary();
-        navBtn.textContent = currentLang === "ar" ? "لوحة الإدارة مفعلة" : "Admin Active";
+        navBtn.textContent = currentLang === "ar" ? "لوحة الإدارة" : "Admin Panel";
       } else {
         banner.classList.add("hidden");
-        navBtn.textContent = currentLang === "ar" ? "دخول الإدارة" : "Admin Login";
+        navBtn.textContent = currentLang === "ar" ? "الإدارة" : "Admin";
       }
       renderProducts();
     }
@@ -1190,8 +1415,8 @@
       document.querySelectorAll(".cat-btn").forEach((btn) => {
         const active = btn.dataset.cat === cat;
         btn.className = active
-          ? "cat-btn bg-amber-900 text-white text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer"
-          : "cat-btn bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer";
+          ? "cat-btn bg-orange-600 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full shadow-sm transition cursor-pointer shrink-0"
+          : "cat-btn bg-white hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0";
       });
       renderProducts();
     }
@@ -1246,9 +1471,11 @@
         const activeIdx = imgs.length ? ((cardImageIndices[p.id] || 0) % imgs.length) : 0;
         const activeSrc = imgs[activeIdx] || "";
         const safeName = (p.name || "").replace(/'/g, "&#39;");
+        const chosenColor = selectedColors[p.id] || "";
+        const safePrice = String(p.price || "").replace(/'/g, "\\'");
 
         return `
-        <div class="bg-white rounded-2xl shadow-md border ${isHiddenItem ? "border-dashed border-stone-400 opacity-75" : (isClearance ? "border-red-300" : "border-stone-200")} overflow-hidden flex flex-col justify-between">
+        <div class="bg-white rounded-3xl shadow-sm hover:shadow-md transition border ${isHiddenItem ? "border-dashed border-stone-400 opacity-75" : (isClearance ? "border-red-300" : "border-stone-200")} overflow-hidden flex flex-col justify-between">
           <div>
             <div class="relative">
               ${activeSrc
@@ -1256,27 +1483,27 @@
                 : `<div class="w-full h-40 bg-amber-950/5 flex items-center justify-center text-amber-900 font-extrabold text-base px-4 text-center">${getCategoryLabel(p.category)}</div>`
               }
               ${isClearance
-                ? `<span class="absolute top-3 right-3 bg-red-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">تصفية / عرض خاص</span>`
+                ? `<span class="absolute top-3 right-3 bg-red-600 text-white text-[11px] font-black px-3 py-1 rounded-full shadow">تصفية / عرض خاص</span>`
                 : ""
               }
               ${isHiddenItem
-                ? `<span class="absolute top-3 left-3 bg-stone-800 text-amber-200 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">مخفي عن الزبائن</span>`
+                ? `<span class="absolute top-3 left-3 bg-stone-800 text-amber-200 text-[11px] font-extrabold px-3 py-1 rounded-full shadow">مخفي عن الزبائن</span>`
                 : ""
               }
               ${imgs.length > 1
                 ? `<button type="button" onclick="changeCardImage('${p.id}', -1, ${imgs.length})"
-                     class="absolute top-1/2 -translate-y-1/2 right-2 bg-black/60 hover:bg-black/80 text-white text-xs font-bold w-7 h-7 rounded-full cursor-pointer">›</button>
+                     class="absolute top-1/2 -translate-y-1/2 right-2 bg-black/60 hover:bg-black/80 text-white text-xs font-bold w-8 h-8 rounded-full cursor-pointer">›</button>
                    <button type="button" onclick="changeCardImage('${p.id}', 1, ${imgs.length})"
-                     class="absolute top-1/2 -translate-y-1/2 left-2 bg-black/60 hover:bg-black/80 text-white text-xs font-bold w-7 h-7 rounded-full cursor-pointer">‹</button>`
+                     class="absolute top-1/2 -translate-y-1/2 left-2 bg-black/60 hover:bg-black/80 text-white text-xs font-bold w-8 h-8 rounded-full cursor-pointer">‹</button>`
                 : ""
               }
             </div>
 
             ${imgs.length > 1
-              ? `<div class="px-3 pt-2 flex items-center gap-1.5 overflow-x-auto">
+              ? `<div class="px-3 pt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                    ${imgs.map((thumb, tIdx) => `
                      <button type="button" onclick="setCardImageIndex('${p.id}', ${tIdx})"
-                       class="w-11 h-11 rounded-md overflow-hidden border-2 shrink-0 cursor-pointer ${tIdx === activeIdx ? "border-amber-700" : "border-stone-200 opacity-70"}">
+                       class="w-11 h-11 rounded-xl overflow-hidden border-2 shrink-0 cursor-pointer ${tIdx === activeIdx ? "border-orange-600" : "border-stone-200 opacity-70"}">
                        <img src="${thumb}" alt="مصغرة ${tIdx + 1}" class="w-full h-full object-cover" />
                      </button>
                    `).join("")}
@@ -1284,60 +1511,79 @@
               : ""
             }
 
-            <div class="p-5 space-y-2.5">
+            <div class="p-4 space-y-2">
               <div class="flex items-start justify-between gap-2">
-                <h3 class="font-extrabold text-lg text-stone-900">${p.name || ""}</h3>
-                <span class="${isClearance ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"} text-xs font-bold px-2.5 py-1 rounded-full shrink-0">${getCategoryLabel(p.category)}</span>
+                <h3 class="font-black text-base sm:text-lg text-stone-900 leading-snug">${p.name || ""}</h3>
+                <span class="${isClearance ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"} text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0">${getCategoryLabel(p.category)}</span>
               </div>
 
-              <div class="flex items-center gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-black text-orange-600 text-lg">${p.price || ""}</span>
                 ${getAvailabilityBadge(p.availability)}
               </div>
 
-              <p class="text-sm text-stone-600 leading-relaxed">${p.description || ""}</p>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${p.description || ""}</p>
 
-              <div class="pt-1">
+              <!-- أزرار اختيار اللون -->
+              <div class="flex items-center gap-1 flex-wrap pt-0.5">
+                <span class="text-[11px] font-bold text-stone-500">اللون:</span>
+                ${COLOR_OPTIONS.map((c) => `
+                  <button type="button" onclick="selectProductColor('${p.id}', '${c}')"
+                    class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border transition cursor-pointer ${chosenColor === c ? "bg-amber-950 text-amber-200 border-amber-950" : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"}">
+                    ${c}
+                  </button>
+                `).join("")}
+              </div>
+
+              <!-- حاسبة أمتار وسعر فورية -->
+              <div class="bg-amber-50/60 border border-amber-200/70 rounded-2xl p-2.5 space-y-1.5">
+                <div class="flex items-center gap-1.5">
+                  <input id="len-input-${p.id}" type="number" step="0.1" min="0" oninput="calculateAreaEstimate('${p.id}', '${safePrice}')"
+                    placeholder="الطول (م)" class="w-1/2 border border-stone-200 focus:border-orange-500 rounded-full px-3 py-1 text-xs bg-white focus:outline-none" />
+                  <input id="wid-input-${p.id}" type="number" step="0.1" min="0" oninput="calculateAreaEstimate('${p.id}', '${safePrice}')"
+                    placeholder="العرض (م)" class="w-1/2 border border-stone-200 focus:border-orange-500 rounded-full px-3 py-1 text-xs bg-white focus:outline-none" />
+                </div>
+                <div id="calc-result-${p.id}" class="text-[11px] font-extrabold text-amber-950 min-h-[14px]"></div>
+              </div>
+
+              <div class="pt-0.5">
                 <input id="size-input-${p.id}" type="text"
-                  placeholder="القياس أو عدد الأمتار/القطع أو ملاحظة (اختياري)"
-                  class="w-full border border-stone-200 focus:border-amber-700 rounded-lg px-3 py-1.5 text-xs bg-stone-50 focus:outline-none" />
+                  placeholder="القياس أو عدد الأمتار/القطع (اختياري)"
+                  class="w-full border border-stone-200 focus:border-orange-500 rounded-full px-3.5 py-1.5 text-xs bg-stone-50 focus:outline-none" />
               </div>
             </div>
           </div>
 
-          <div class="px-5 py-4 bg-stone-50 border-t border-stone-100 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-amber-900 text-base">${p.price || ""}</span>
-              <button type="button" onclick="addToCart('${p.id}')"
-                class="bg-amber-700 hover:bg-amber-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg transition cursor-pointer">
-                + أضف للسلة
+          <!-- أزرار البطاقة المنظمة بأسلوب Temu -->
+          <div class="p-3.5 bg-stone-50 border-t border-stone-100 space-y-2">
+            <button type="button" onclick="addToCart('${p.id}')"
+              class="w-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white text-xs sm:text-sm font-black py-2.5 rounded-full shadow-sm transition cursor-pointer active:scale-95">
+              + أضف إلى السلة
+            </button>
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <a href="${getWhatsappProductLink(p)}" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold py-2 rounded-full text-center transition">
+                واتساب
+              </a>
+              <a href="${getSmsProductLink(p)}" onclick="recordContactClick('sms')"
+                class="bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-extrabold py-2 rounded-full text-center transition">
+                رسالة
+              </a>
+              <button type="button" onclick="shareProduct('${p.id}')"
+                class="bg-stone-700 hover:bg-stone-600 text-white text-[11px] font-extrabold py-2 rounded-full text-center transition cursor-pointer">
+                مشاركة
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <a href="${getWhatsappProductLink(p)}" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')"
-                  class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-                  واتساب
-                </a>
-                <a href="${getSmsProductLink(p)}" onclick="recordContactClick('sms')"
-                  class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-                  رسائل
-                </a>
-                <button type="button" onclick="shareProduct('${p.id}')"
-                  class="bg-stone-700 hover:bg-stone-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
-                  مشاركة
-                </button>
-              </div>
-
-              ${isAdmin
-                ? `<div class="flex flex-wrap items-center gap-1.5">
-                     <button type="button" onclick="toggleProductHidden('${p.id}')" class="bg-stone-600 hover:bg-stone-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">${isHiddenItem ? "إظهار" : "إخفاء"}</button>
-                     <button type="button" onclick="startEditProduct('${p.id}')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">تعديل</button>
-                     <button type="button" onclick="deleteProduct('${p.id}')" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">حذف</button>
-                   </div>`
-                : ""
-              }
-            </div>
+            ${isAdmin
+              ? `<div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-stone-200">
+                   <button type="button" onclick="toggleProductHidden('${p.id}')" class="bg-stone-600 hover:bg-stone-500 text-white text-[11px] font-bold py-1.5 rounded-full transition cursor-pointer">${isHiddenItem ? "إظهار" : "إخفاء"}</button>
+                   <button type="button" onclick="startEditProduct('${p.id}')" class="bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold py-1.5 rounded-full transition cursor-pointer">تعديل</button>
+                   <button type="button" onclick="deleteProduct('${p.id}')" class="bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold py-1.5 rounded-full transition cursor-pointer">حذف</button>
+                 </div>`
+              : ""
+            }
           </div>
         </div>
       `;
@@ -1365,9 +1611,10 @@
         document.getElementById("brandLocationTop").textContent = STORE_LOCATION_AR;
         document.getElementById("storeInfoTitle").textContent = "موقع المعرض والتواصل المباشر";
         document.getElementById("storeAddressText").textContent = `العنوان: ${STORE_LOCATION_AR}`;
-        document.getElementById("searchInput").placeholder = "ابحث عن منتج (مثال: سجاد، موكيت، إسفنج، أقمشة، جلود، تصفية...)";
+        document.getElementById("searchInput").placeholder = "ابحث في مؤسسة فلاح الردايدة (سجاد، موكيت، إسفنج، أقمشة، جلود...)";
         document.getElementById("langBtn").textContent = "English";
       }
+      updateStoreHoursStatus();
       updateAdminUI();
     }
 
@@ -1398,6 +1645,7 @@
       } catch (e) {}
     }
 
+    updateStoreHoursStatus();
     updateCartBadge();
     trackAndLoadStats();
     updateAdminUI();
@@ -1405,5 +1653,3 @@
   </script>
 </body>
 </html>
-
-
