@@ -92,17 +92,25 @@
         authMsg.textContent = "اكتب كلمة السر أولاً.";
         return;
       }
-      loginBtn.disabled = true;
-      authMsg.textContent = "جاري التحقق...";
-      try {
-        await signInWithEmailAndPassword(auth, ADMIN_EMAIL, pass);
-        passInput.value = "";
-        authMsg.textContent = "";
-      } catch (e) {
-        authMsg.textContent = "كلمة السر غير صحيحة أو غير مطابقة لحساب الإدارة في Firebase.";
-      } finally {
-        loginBtn.disabled = false;
-      }
+  const ADMIN_PASS = "Falah@07"; // غيّرها للكلمة التي تريدها
+
+loginBtn.addEventListener("click", () => {
+  const pass = passInput.value.trim();
+  if (!pass) {
+    authMsg.textContent = "اكتب كلمة السر أولاً";
+    return;
+  }
+  if (pass === ADMIN_PASS) {
+    passInput.value = "";
+    authMsg.textContent = "";
+    loginBox.classList.add("hidden");
+    panelBox.classList.remove("hidden");
+    userLabel.textContent = ADMIN_EMAIL;
+  } else {
+    authMsg.textContent = "كلمة السر غير صحيحة";
+  }
+});
+
     }
 
     loginBtn.addEventListener("click", tryLogin);
