@@ -272,7 +272,8 @@
               <p class="text-orange-600 font-black text-sm">${p.price}</p>
               <div class="text-[11px] text-stone-600 space-y-0.5">
                 ${p.dimensions ? `<div>المقاسات: <b>${p.dimensions}</b></div>` : ""}
-                ${p.colors ? `<div>الألوان: <b>${p.colors}</b></div>` : ""} ${p.material ? `<div>الخامة: <b>${p.material}</b></div>` : ""}
+                ${p.colors ? `<div>الألوان: <b>${p.colors}</b></div>` : ""}
+                ${p.material ? `<div>الخامة: <b>${p.material}</b></div>` : ""}
               </div>
               ${p.description ? `<p class="text-xs text-stone-600 line-clamp-2 pt-1">${p.description}</p>` : ""}
             </div>
@@ -296,4 +297,193 @@
       document.getElementById("prodCategory").value = product ? product.category : (clearancePreset ? "clearance" : "sajjad");
       document.getElementById("prodAvailability").value = product ? product.availability : "available";
       document.getElementById("prodClearance").checked = product ? Boolean(product.isClearance || product.category === "clearance") : clearancePreset;
-      document.getElementById("prodDimensions").value =
+      document.getElementById("prodDimensions").value = product ? product.dimensions : "";
+      document.getElementById("prodColors").value = product ? product.colors : "";
+      document.getElementById("prodMaterial").value = product ? product.material : "";
+      document.getElementById("prodDetails").value = product ? product.description : "";
+      modalImages = product ? [...product.images] : [];
+      renderModalImages();
+    }
+
+    function closeProductModal() { document.getElementById("productModal").classList.add("hidden"); }
+
+    function handleFiles(e) {
+      Array.from(e.target.files || []).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, 900 / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            modalImages.push(canvas.toDataURL("image/jpeg", 0.72));
+            renderModalImages();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = "";
+    }
+
+    function addImageUrl() {
+      const input = document.getElementById("imgUrlInput");
+      const url = input.value.trim();
+      if (!url) return;
+      modalImages.push(url);
+      input.value = "";
+      renderModalImages();
+    }
+
+    function clearImages() { modalImages = []; renderModalImages(); }
+
+    function renderModalImages() {
+      document.getElementById("imgCount").textContent = modalImages.length;
+      document.getElementById("imagesPreviewGrid").innerHTML = modalImages.map((src, i) => `
+        <div class="relative h-20 rounded-xl overflow-hidden border border-stone-300 bg-white">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <button type="button" onclick="modalImages.splice(${i},1);renderModalImages()" class="absolute top-1 left-1 bg-red-600 text-white text-[10px] font-black w-5 h-5 rounded-full cursor-pointer">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    async function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById("editId").value;
+      const isClearance = document.getElementById("prodClearance").checked;
+      const category = document.getElementById("prodCategory").value;
+      const payload = {
+        name: document.getElementById("prodName").value.trim(),
+        price: document.getElementById("prodPrice").value.trim(),
+        category,
+        availability: document.getElementById("prodAvailability").value,
+        isClearance: isClearance || category === "clearance",
+        dimensions: document.getElementById("prodDimensions").value.trim(),
+        colors: document.getElementById("prodColors").value.trim(),
+        material: document.getElementById("prodMaterial").value.trim(),
+        description: document.getElementById("prodDetails").value.trim(),
+        hidden: document.getElementById("editHidden").value === "true",
+        images: modalImages,
+        imageUrl: modalImages[0] || "",
+        updatedAt: Date.now()
+      };
+      try {
+        await window.dbSaveProduct(id || null, payload);
+        closeProductModal();
+        toast(id ? "تم تحديث المنتج" : "تمت إضافة المنتج");
+        loadAdminData();
+      } catch (err) {
+        alert("فشل الحفظ: " + (err.message || err));
+      }
+    }
+
+    function editProduct(id) { const p = products.find(x => x.id === id); if (p) openProductModal(false, p); }
+    async function toggleHide(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      try {
+        await window.dbPatchProduct(id, { hidden: !p.hidden });
+        loadAdminData();
+      } catch (err) {
+        alert("فشل التحديث: " + (err.message || err));
+      }
+    }
+    async function deleteProduct(id) {
+      if (!confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
+      try {
+        await window.dbDeleteProduct(id);
+        toast("تم حذف المنتج");
+        loadAdminData();
+      } catch (err) {
+        alert("فشل الحذف: " + (err.message || err));
+      }
+    }
+    async function resetStats() {
+      if (!confirm("تصفير عداد الزوار والنقرات؟")) return;
+      try {
+        await window.dbResetStats();
+        toast("تم تصفير الإحصائيات");
+        loadAdminData();
+      } catch (err) {
+        alert("فشل التصفير: " + (err.message || err));
+      }
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAwShYRyYuPJ5N6h7ZDfMlTyKxx3EU1dWI",
+      authDomain: "falah-store-41f60.firebaseapp.com",
+      databaseURL: "https://falah-store-41f60-default-rtdb.firebaseio.com",
+      projectId: "falah-store-41f60",
+      storageBucket: "falah-store-41f60.firebasestorage.app",
+      messagingSenderId: "536021703360",
+      appId: "1:536021703360:web:5bb90d901a6090c46f6b25",
+      measurementId: "G-CC870KVM0X"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const DB_URL = firebaseConfig.databaseURL;
+
+    async function authedDbFetch(path, options = {}) {
+      const user = auth.currentUser;
+      if (!user) throw new Error("يجب تسجيل الدخول أولاً");
+      const token = await user.getIdToken();
+      const sep = path.includes("?") ? "&" : "?";
+      const res = await fetch(`${DB_URL}${path}${sep}auth=${encodeURIComponent(token)}`, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+      });
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
+    }
+
+    window.handleLogin = async function (e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      const err = document.getElementById("loginError");
+      const btn = e.target.querySelector('button[type="submit"]');
+
+      err.classList.add("hidden");
+      if (btn) { btn.disabled = true; btn.textContent = "جاري التحقق..."; }
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        toast("تم تسجيل الدخول");
+      } catch (ex) {
+        err.textContent = `فشل الدخول (${ex.code || "error"}): ${ex.message || ""}`;
+        err.classList.remove("hidden");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "دخول"; }
+      }
+    };
+
+    window.logoutAdmin = () => signOut(auth);
+
+    window.dbRead = (path) => authedDbFetch(path);
+    window.dbSaveProduct = (id, payload) =>
+      authedDbFetch(id ? `/products/${id}.json` : `/products.json`, {
+        method: id ? "PATCH" : "POST",
+        body: JSON.stringify(payload)
+      });
+    window.dbPatchProduct = (id, patch) =>
+      authedDbFetch(`/products/${id}.json`, { method: "PATCH", body: JSON.stringify(patch) });
+    window.dbDeleteProduct = (id) =>
+      authedDbFetch(`/products/${id}.json`, { method: "DELETE" });
+    window.dbResetStats = () =>
+      authedDbFetch(`/stats.json`, { method: "PUT", body: JSON.stringify({ visitors: 0, clicks: 0 }) });
+
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("loginModal").classList.toggle("hidden", Boolean(user));
+      if (user) loadAdminData();
+    });
+  </script>
+</body>
+</html>
