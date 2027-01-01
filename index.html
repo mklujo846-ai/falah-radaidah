@@ -47,11 +47,6 @@
             <span>السلة</span>
             <span id="cartBadge" class="bg-stone-950 text-amber-300 text-[11px] font-black px-2 py-0.5 rounded-full">0</span>
           </button>
-
-          <button id="adminAuthBtn" type="button" onclick="openAdminModal()"
-            class="bg-amber-200/15 hover:bg-amber-200/25 border border-amber-300/40 text-amber-200 text-xs font-extrabold px-3 py-1.5 sm:py-2 rounded-full transition cursor-pointer">
-            الإدارة
-          </button>
         </div>
       </div>
 
@@ -81,25 +76,6 @@
         <span id="workingHoursText">الدوام اليومي: 10:00 صباحاً — 10:00 مساءً</span>
       </div>
       <span class="text-stone-500 font-bold">إربد — مقابل بلدية إربد الكبرى</span>
-    </div>
-
-    <!-- شريط حالة الإدارة -->
-    <div id="adminBanner" class="hidden mb-5 bg-amber-100 border border-amber-300 text-amber-950 rounded-2xl p-4 space-y-3 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="font-bold text-sm flex flex-wrap items-center gap-2">
-          <span>وضع الإدارة مفعل — الزوار: <span id="visitorsCount" class="bg-amber-950 text-amber-300 px-2.5 py-0.5 rounded-full font-extrabold">0</span></span>
-          <span>طلبات/تواصل: <span id="ordersClicksCount" class="bg-emerald-900 text-emerald-200 px-2.5 py-0.5 rounded-full font-extrabold">0</span></span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openProductFormModal()"
-            class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-extrabold px-4 py-2 rounded-full transition cursor-pointer">+ إضافة منتج</button>
-          <button type="button" onclick="resetStats()"
-            class="bg-stone-700 hover:bg-stone-600 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">إصفار الإحصائيات</button>
-          <button type="button" onclick="logoutAdmin()"
-            class="bg-red-700 hover:bg-red-600 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">خروج</button>
-        </div>
-      </div>
-      <div id="categoryCountsSummary" class="text-xs font-bold text-amber-900 bg-amber-50/90 border border-amber-200 rounded-xl px-3 py-2 flex flex-wrap gap-2"></div>
     </div>
 
     <!-- شريط التصفية -->
@@ -274,95 +250,6 @@
     </div>
   </div>
 
-  <!-- نافذة تسجيل دخول الإدارة -->
-  <div id="adminLoginModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h2 class="text-lg font-black text-stone-900">تسجيل دخول الإدارة</h2>
-        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xl cursor-pointer">&times;</button>
-      </div>
-      <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-sm font-bold mb-1">البريد الإلكتروني</label>
-          <input id="adminEmail" type="email" required value="falah@radaideh.com" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
-        </div>
-        <div>
-          <label class="block text-sm font-bold mb-1">كلمة المرور</label>
-          <input id="adminPassword" type="password" required placeholder="أدخل كلمة المرور" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
-        </div>
-        <p id="loginError" class="hidden text-red-600 text-xs font-bold"></p>
-        <button type="submit" class="w-full bg-amber-900 hover:bg-amber-800 text-white font-extrabold py-2.5 rounded-full transition cursor-pointer">دخول</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة إضافة / تعديل منتج -->
-  <div id="productFormModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 my-auto">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h2 id="productModalTitle" class="text-lg font-black text-stone-900">إضافة منتج جديد</h2>
-        <button type="button" onclick="closeProductFormModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xl cursor-pointer">&times;</button>
-      </div>
-      <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-3">
-        <input id="editProductId" type="hidden" />
-        <input id="editProductHidden" type="hidden" value="false" />
-        <div>
-          <label class="block text-sm font-bold mb-1">اسم المنتج</label>
-          <input id="prodName" type="text" required placeholder="مثال: سجادة تركية فاخرة" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-sm font-bold mb-1">السعر</label>
-          <input id="prodPrice" type="text" required placeholder="مثال: 45 دينار" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-sm font-bold mb-1">التصنيف</label>
-            <select id="prodCategory" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white">
-              <option value="sajjad">سجاد</option>
-              <option value="moket">موكيت</option>
-              <option value="sponge">إسفنج</option>
-              <option value="fabrics">الأقمشة</option>
-              <option value="leather">الجلود</option>
-              <option value="majlis">جلسات عربية</option>
-              <option value="clearance">تصفية البضاعة</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-bold mb-1">حالة التوفر</label>
-            <select id="prodAvailability" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white">
-              <option value="available">متوفر</option>
-              <option value="limited">كمية محدودة</option>
-              <option value="custom">تفصيل حسب الطلب</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-sm font-bold mb-1">اختيار صورة أو أكثر</label>
-          <input id="prodFile" type="file" accept="image/*" multiple onchange="handleFileSelect(event)" class="w-full border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs bg-stone-50" />
-        </div>
-        <div>
-          <label class="block text-sm font-bold mb-1">إضافة رابط صورة مباشر (اختياري)</label>
-          <div class="flex gap-2">
-            <input id="prodImageUrl" type="url" placeholder="https://..." class="flex-1 border border-stone-300 rounded-xl px-3 py-2 text-sm" />
-            <button type="button" onclick="addImageUrlToList()" class="bg-stone-800 hover:bg-stone-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer shrink-0">+ إضافة رابط</button>
-          </div>
-        </div>
-        <div id="imagePreviewBox" class="hidden border border-stone-200 rounded-2xl p-2.5 bg-stone-50 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-stone-700">صور المنتج (<span id="imagesCountLabel">0</span>)</span>
-            <button type="button" onclick="clearProductImages()" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">إزالة الكل</button>
-          </div>
-          <div id="imagePreviewList" class="grid grid-cols-3 gap-2"></div>
-        </div>
-        <div>
-          <label class="block text-sm font-bold mb-1">الوصف</label>
-          <textarea id="prodDesc" rows="2" placeholder="وصف مختصر للمنتج..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm"></textarea>
-        </div>
-        <button id="saveProdBtn" type="submit" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold py-2.5 rounded-full transition cursor-pointer">حفظ المنتج</button>
-      </form>
-    </div>
-  </div>
-
   <script>
     const FIREBASE_DB_URL = "https://falah-store-41f60-default-rtdb.firebaseio.com";
     const WHATSAPP_NUMBER = "962795374311";
@@ -370,10 +257,6 @@
     const STORE_LOCATION_AR = "الأردن — إربد، مقابل بلدية إربد الكبرى";
     const STORE_LOCATION_EN = "Jordan — Irbid, Opposite Greater Irbid Municipality";
     const APK_DOWNLOAD_URL = "https://median.co/share/eeydzyx#apk";
-
-    const ADMIN_EMAIL = "falah@radaideh.com";
-    const ADMIN_PASS = "Falah@2026";
-    const COLOR_OPTIONS = ["بيج", "رمادي", "كحلي", "بني", "عنابي"];
 
     const CATEGORY_LABELS = {
       all: "الكل",
@@ -406,9 +289,7 @@
     let currentCategory = "all";
     let searchQuery = "";
     let sortMode = "default";
-    let isAdmin = sessionStorage.getItem("falahAdminLoggedIn") === "true";
     let cart = JSON.parse(localStorage.getItem("falahCart") || "[]");
-    let formImages = [];
     let deferredPwaPrompt = null;
     let lightboxImages = [];
     let lightboxIndex = 0;
@@ -460,7 +341,7 @@
         if (data && typeof data === "object") {
           list = Object.entries(data)
             .map(([id, val]) => normalizeProduct(id, val))
-            .filter((p) => isAdmin || !p.hidden);
+            .filter((p) => !p.hidden);
         }
 
         if (!list.length) {
@@ -470,7 +351,6 @@
         allProducts = list;
         if (statusEl) statusEl.classList.add("hidden");
         renderProducts();
-        updateAdminBanner();
       } catch (err) {
         console.error("Load products error:", err);
         allProducts = DEFAULT_PRODUCTS.map((p) => normalizeProduct(p.id, p));
@@ -518,7 +398,7 @@
         const catLabel = CATEGORY_LABELS[p.category] || p.category;
         const availText = p.availability === "limited" ? "كمية محدودة" : p.availability === "custom" ? "تفصيل حسب الطلب" : "متوفر";
         return `
-          <article class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden flex flex-col justify-between ${p.hidden ? "opacity-60" : ""}">
+          <article class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
               <div class="relative h-52 bg-stone-100 cursor-pointer" onclick='openLightbox(${JSON.stringify(p.images)}, ${JSON.stringify(p.name)})'>
                 ${imgSrc
@@ -534,15 +414,8 @@
                 ${p.description ? `<p class="text-xs text-stone-600 line-clamp-2">${p.description}</p>` : ""}
               </div>
             </div>
-            <div class="px-4 pb-4 space-y-2">
+            <div class="px-4 pb-4">
               <button type="button" onclick="addToCart('${p.id}')" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-black py-2.5 rounded-full transition cursor-pointer">أضف إلى السلة</button>
-              ${isAdmin ? `
-                <div class="grid grid-cols-3 gap-1.5 pt-1">
-                  <button type="button" onclick="editProduct('${p.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-[11px] font-extrabold py-1.5 rounded-full cursor-pointer">تعديل</button>
-                  <button type="button" onclick="toggleHideProduct('${p.id}')" class="bg-stone-200 hover:bg-stone-300 text-stone-800 text-[11px] font-extrabold py-1.5 rounded-full cursor-pointer">${p.hidden ? "إظهار" : "إخفاء"}</button>
-                  <button type="button" onclick="deleteProduct('${p.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-extrabold py-1.5 rounded-full cursor-pointer">حذف</button>
-                </div>
-              ` : ""}
             </div>
           </article>
         `;
@@ -685,179 +558,6 @@
       document.getElementById("lightboxNextBtn").classList.toggle("hidden", !multi);
     }
 
-    function openAdminModal() {
-      if (isAdmin) return document.getElementById("adminBanner").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("adminLoginModal").classList.remove("hidden");
-    }
-    function closeAdminModal() { document.getElementById("adminLoginModal").classList.add("hidden"); }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPassword").value;
-      const errEl = document.getElementById("loginError");
-      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-        isAdmin = true;
-        sessionStorage.setItem("falahAdminLoggedIn", "true");
-        errEl.classList.add("hidden");
-        closeAdminModal();
-        updateAdminBanner();
-        loadProductsFromFirebase();
-        showToast("تم تفعيل وضع الإدارة");
-      } else {
-        errEl.textContent = "بيانات الدخول غير صحيحة";
-        errEl.classList.remove("hidden");
-      }
-    }
-
-    function logoutAdmin() {
-      isAdmin = false;
-      sessionStorage.removeItem("falahAdminLoggedIn");
-      updateAdminBanner();
-      loadProductsFromFirebase();
-      showToast("تم تسجيل الخروج");
-    }
-
-    function updateAdminBanner() {
-      const banner = document.getElementById("adminBanner");
-      if (!banner) return;
-      banner.classList.toggle("hidden", !isAdmin);
-      if (!isAdmin) return;
-
-      const summary = document.getElementById("categoryCountsSummary");
-      const counts = {};
-      allProducts.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
-      summary.innerHTML = Object.entries(CATEGORY_LABELS)
-        .filter(([k]) => k !== "all")
-        .map(([k, label]) => `<span class="bg-white px-2.5 py-1 rounded-full border border-amber-200">${label}: ${counts[k] || 0}</span>`)
-        .join("");
-
-      fetch(`${FIREBASE_DB_URL}/stats.json`).then((r) => r.json()).then((s) => {
-        if (!s) return;
-        document.getElementById("visitorsCount").textContent = s.visitors || 0;
-        document.getElementById("ordersClicksCount").textContent = s.clicks || 0;
-      }).catch(() => {});
-    }
-
-    function openProductFormModal(product = null) {
-      document.getElementById("productForm").reset();
-      formImages = product ? [...(product.images || [])] : [];
-      document.getElementById("editProductId").value = product ? product.id : "";
-      document.getElementById("editProductHidden").value = product ? String(Boolean(product.hidden)) : "false";
-      document.getElementById("productModalTitle").textContent = product ? "تعديل منتج" : "إضافة منتج جديد";
-      if (product) {
-        document.getElementById("prodName").value = product.name;
-        document.getElementById("prodPrice").value = product.price;
-        document.getElementById("prodCategory").value = product.category;
-        document.getElementById("prodAvailability").value = product.availability || "available";
-        document.getElementById("prodDesc").value = product.description || "";
-      }
-      renderImagePreviews();
-      document.getElementById("productFormModal").classList.remove("hidden");
-    }
-    function closeProductFormModal() { document.getElementById("productFormModal").classList.add("hidden"); }
-
-    function handleFileSelect(e) {
-      const files = Array.from(e.target.files || []);
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            const maxW = 900;
-            const scale = Math.min(1, maxW / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            formImages.push(canvas.toDataURL("image/jpeg", 0.72));
-            renderImagePreviews();
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function addImageUrlToList() {
-      const input = document.getElementById("prodImageUrl");
-      const url = input.value.trim();
-      if (!url) return;
-      formImages.push(url);
-      input.value = "";
-      renderImagePreviews();
-    }
-
-    function clearProductImages() { formImages = []; renderImagePreviews(); }
-
-    function renderImagePreviews() {
-      const box = document.getElementById("imagePreviewBox");
-      const list = document.getElementById("imagePreviewList");
-      document.getElementById("imagesCountLabel").textContent = formImages.length;
-      if (!formImages.length) return box.classList.add("hidden");
-      box.classList.remove("hidden");
-      list.innerHTML = formImages.map((src, i) => `
-        <div class="relative h-20 rounded-xl overflow-hidden border border-stone-200">
-          <img src="${src}" class="w-full h-full object-cover" />
-          <button type="button" onclick="formImages.splice(${i},1);renderImagePreviews()" class="absolute top-1 left-1 bg-red-600 text-white text-[10px] font-bold w-5 h-5 rounded-full cursor-pointer">&times;</button>
-        </div>
-      `).join("");
-    }
-
-    async function handleSaveProduct(e) {
-      e.preventDefault();
-      const id = document.getElementById("editProductId").value;
-      const payload = {
-        name: document.getElementById("prodName").value.trim(),
-        price: document.getElementById("prodPrice").value.trim(),
-        category: document.getElementById("prodCategory").value,
-        availability: document.getElementById("prodAvailability").value,
-        description: document.getElementById("prodDesc").value.trim(),
-        hidden: document.getElementById("editProductHidden").value === "true",
-        images: formImages,
-        imageUrl: formImages[0] || ""
-      };
-      const method = id ? "PATCH" : "POST";
-      const url = id ? `${FIREBASE_DB_URL}/products/${id}.json` : `${FIREBASE_DB_URL}/products.json`;
-      await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      closeProductFormModal();
-      showToast("تم حفظ المنتج");
-      loadProductsFromFirebase();
-    }
-
-    function editProduct(id) {
-      const prod = allProducts.find((p) => p.id === id);
-      if (prod) openProductFormModal(prod);
-    }
-
-    async function toggleHideProduct(id) {
-      const prod = allProducts.find((p) => p.id === id);
-      if (!prod) return;
-      await fetch(`${FIREBASE_DB_URL}/products/${id}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ hidden: !prod.hidden })
-      });
-      loadProductsFromFirebase();
-    }
-
-    async function deleteProduct(id) {
-      if (!confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
-      await fetch(`${FIREBASE_DB_URL}/products/${id}.json`, { method: "DELETE" });
-      showToast("تم حذف المنتج");
-      loadProductsFromFirebase();
-    }
-
-    async function resetStats() {
-      await fetch(`${FIREBASE_DB_URL}/stats.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitors: 0, clicks: 0 })
-      });
-      updateAdminBanner();
-      showToast("تم تصفير الإحصائيات");
-    }
-
     function recordContactClick() {
       fetch(`${FIREBASE_DB_URL}/stats.json`).then((r) => r.json()).then((s) => {
         const clicks = (s && s.clicks ? s.clicks : 0) + 1;
@@ -890,7 +590,6 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       updateCartBadges();
-      updateAdminBanner();
       loadProductsFromFirebase();
       if (!sessionStorage.getItem("falahVisited")) {
         sessionStorage.setItem("falahVisited", "1");
