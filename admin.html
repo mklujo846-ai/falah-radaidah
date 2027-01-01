@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة مؤسسة فلاح الردايدة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-emerald-950 text-white min-h-screen p-4">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-2xl font-bold text-amber-300 mb-4 text-center">لوحة إدارة مؤسسة فلاح الردايدة</h1>
+
+    <!-- شاشة كلمة السر -->
+    <div id="loginBox" class="bg-emerald-900 p-6 rounded-xl border border-amber-400/40 space-y-4 max-w-md mx-auto mt-10">
+      <h2 class="text-lg font-semibold text-center">أدخل كلمة السر للدخول</h2>
+      <input id="passInput" type="password" placeholder="كلمة السر" autocomplete="current-password" class="w-full p-3 rounded text-black text-center text-lg" />
+      <button id="loginBtn" class="w-full bg-amber-400 hover:bg-amber-300 text-black font-bold px-5 py-3 rounded">دخول</button>
+      <p id="authMsg" class="text-sm text-amber-200 text-center"></p>
+    </div>
+
+    <!-- لوحة المنتجات -->
+    <div id="panelBox" class="hidden space-y-6">
+      <div class="flex justify-between items-center bg-emerald-900 p-4 rounded-xl">
+        <span id="userLabel" class="text-sm text-emerald-200"></span>
+        <button id="logoutBtn" class="bg-red-500 text-white px-4 py-1.5 rounded text-sm">خروج</button>
+      </div>
+
+      <form id="productForm" class="bg-emerald-900 p-5 rounded-xl border border-emerald-700 space-y-3">
+        <h2 class="text-lg font-bold text-amber-300">إضافة / تحديث منتج</h2>
+        <input id="prodId" type="hidden" />
+        <input id="prodName" type="text" required placeholder="اسم المنتج (مثال: سجادة تركية 200x300)" class="w-full p-2.5 rounded text-black" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="prodCat" class="p-2.5 rounded text-black">
+            <option value="سجاد">سجاد</option>
+            <option value="موكيت">موكيت</option>
+            <option value="إسفنج">إسفنج</option>
+            <option value="الأقمشة">الأقمشة</option>
+            <option value="الجلود">الجلود</option>
+          </select>
+          <input id="prodPrice" type="number" step="0.01" required placeholder="السعر (دينار)" class="p-2.5 rounded text-black" />
+        </div>
+        <input id="prodImg" type="url" placeholder="رابط صورة المنتج (اختياري)" class="w-full p-2.5 rounded text-black" />
+        <textarea id="prodDesc" placeholder="وصف مختصر" class="w-full p-2.5 rounded text-black"></textarea>
+        <div class="flex gap-2">
+          <button type="submit" class="bg-amber-400 text-black font-bold px-5 py-2.5 rounded">حفظ ونشر للزبائن</button>
+          <button type="button" id="cancelEditBtn" class="hidden bg-gray-600 px-4 py-2.5 rounded">إلغاء التعديل</button>
+        </div>
+      </form>
+
+      <div id="productsList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, push, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAWsHYRYuPj5N6hZDfMLTyKxXsEULDmI",
+      authDomain: "falah-store-41f60.firebaseapp.com",
+      databaseURL: "https://falah-store-41f60-default-rtdb.firebaseio.com",
+      projectId: "falah-store-41f60"
+    };
+
+    const ADMIN_EMAIL = "falah@radaideh.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const productsRef = ref(db, "products");
+
+    const loginBox = document.getElementById("loginBox");
+    const panelBox = document.getElementById("panelBox");
+    const passInput = document.getElementById("passInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const authMsg = document.getElementById("authMsg");
+    const userLabel = document.getElementById("userLabel");
+    const productsList = document.getElementById("productsList");
+
+    const prodId = document.getElementById("prodId");
+    const prodName = document.getElementById("prodName");
+    const prodCat = document.getElementById("prodCat");
+    const prodPrice = document.getElementById("prodPrice");
+    const prodImg = document.getElementById("prodImg");
+    const prodDesc = document.getElementById("prodDesc");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    async function tryLogin() {
+      const pass = passInput.value;
+      if (!pass) {
+        authMsg.textContent = "اكتب كلمة السر أولاً.";
+        return;
+      }
+      loginBtn.disabled = true;
+      authMsg.textContent = "جاري التحقق...";
+      try {
+        await signInWithEmailAndPassword(auth, ADMIN_EMAIL, pass);
+        passInput.value = "";
+        authMsg.textContent = "";
+      } catch (e) {
+        authMsg.textContent = "كلمة السر غير صحيحة أو غير مطابقة لحساب الإدارة في Firebase.";
+      } finally {
+        loginBtn.disabled = false;
+      }
+    }
+
+    loginBtn.addEventListener("click", tryLogin);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryLogin();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginBox.classList.add("hidden");
+        panelBox.classList.remove("hidden");
+        userLabel.textContent = "مرحباً بالإدارة";
+        listenProducts();
+      } else {
+        panelBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+        passInput.focus();
+      }
+    });
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        name: prodName.value.trim(),
+        category: prodCat.value,
+        price: Number(prodPrice.value),
+        image: prodImg.value.trim(),
+        desc: prodDesc.value.trim(),
+        updatedAt: Date.now()
+      };
+
+      if (prodId.value) {
+        await update(ref(db, `products/${prodId.value}`), data);
+      } else {
+        const newRef = push(productsRef);
+        await set(newRef, data);
+      }
+      resetForm();
+    });
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    function resetForm() {
+      prodId.value = "";
+      document.getElementById("productForm").reset();
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    function listenProducts() {
+      onValue(productsRef, (snap) => {
+        const val = snap.val() || {};
+        const entries = Object.entries(val).reverse();
+        productsList.innerHTML = entries.map(([id, item]) => `
+          <div class="bg-emerald-900/90 p-4 rounded-xl flex justify-between items-center gap-3 border border-emerald-700">
+            <div>
+              <div class="font-bold text-amber-300">${item.name || ""}</div>
+              <div class="text-sm text-emerald-200">${item.category || ""} — ${item.price || 0} د.أ</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="window.editProd('${id}')" class="bg-sky-500 text-white px-3 py-1 rounded text-sm">تعديل</button>
+              <button onclick="window.delProd('${id}')" class="bg-red-600 text-white px-3 py-1 rounded text-sm">حذف</button>
+            </div>
+          </div>
+        `).join("") || "<p class='text-emerald-200'>لا توجد منتجات بعد.</p>";
+
+        window.editProd = (id) => {
+          const item = val[id];
+          if (!item) return;
+          prodId.value = id;
+          prodName.value = item.name || "";
+          prodCat.value = item.category || "سجاد";
+          prodPrice.value = item.price || "";
+          prodImg.value = item.image || "";
+          prodDesc.value = item.desc || "";
+          cancelEditBtn.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        window.delProd = async (id) => {
+          if (confirm("حذف هذا المنتج من المتجر؟")) {
+            await remove(ref(db, `products/${id}`));
+          }
+        };
+      });
+    }
+  </script>
+</body>
+</html>
