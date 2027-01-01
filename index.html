@@ -52,13 +52,13 @@
 
       <!-- أزرار التواصل السريع -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-        <a id="waBtn" href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')"
+        <a href="https://wa.me/962795374311" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')"
           class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm transition shrink-0">واتساب مباشر</a>
-        <a id="callBtn" href="tel:+962795374311" onclick="recordContactClick('call')"
+        <a href="tel:+962795374311" onclick="recordContactClick('call')"
           class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm transition shrink-0">اتصال هاتفي</a>
-        <a id="smsBtn" href="sms:+962795374311" onclick="recordContactClick('sms')"
+        <a href="sms:+962795374311" onclick="recordContactClick('sms')"
           class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm transition shrink-0">رسالة نصية</a>
-        <a id="fbBtn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('facebook')"
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('facebook')"
           class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm transition shrink-0">فيسبوك</a>
         <a href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%84%D8%AF%D9%8A%D8%A9+%D8%A5%D8%B1%D8%A8%D8%AF+%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86" target="_blank" rel="noopener noreferrer"
           class="bg-white/15 hover:bg-white/25 text-amber-200 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition shrink-0">موقع المعرض</a>
@@ -78,7 +78,7 @@
       <span class="text-stone-500 font-bold">إربد — مقابل بلدية إربد الكبرى</span>
     </div>
 
-    <!-- شريط التصفية -->
+    <!-- شريط تصفية البضاعة -->
     <div class="mb-4 bg-gradient-to-l from-red-600 via-orange-600 to-amber-800 text-white rounded-2xl px-4 py-3 shadow flex flex-wrap items-center justify-between gap-2">
       <div class="text-xs md:text-sm font-black">عروض وتصفية البضاعة متوفرة الآن — أسعار مميزة حتى نفاد الكمية</div>
       <button type="button" onclick="filterProducts('clearance')"
@@ -131,7 +131,6 @@
           target="_blank" rel="noopener noreferrer" onclick="recordContactClick('whatsapp')"
           class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition">اطلب صور أكثر</a>
       </div>
-
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="rounded-2xl bg-gradient-to-br from-amber-900 to-stone-800 text-white p-4 flex flex-col justify-between min-h-[115px]">
           <span class="text-[11px] font-extrabold text-amber-300">جلسات عربية</span>
@@ -139,7 +138,7 @@
         </div>
         <div class="rounded-2xl bg-gradient-to-br from-orange-700 to-amber-900 text-white p-4 flex flex-col justify-between min-h-[115px]">
           <span class="text-[11px] font-extrabold text-amber-200">موكيت وسجاد</span>
-          <div><div class="font-black text-sm">تغطية صالونات وغرف</div><div class="text-[11px] text-amber-100/90">قياسات دقيقة وألوان ثابتة</div></div>
+          <div><div class="font-black text-sm">تغطية صالونات وغرف</div><div class="text-[11px] text-amber-100/90">قياسات دقيقة مع أو بدون تركيب</div></div>
         </div>
         <div class="rounded-2xl bg-gradient-to-br from-stone-800 to-stone-950 text-white p-4 flex flex-col justify-between min-h-[115px]">
           <span class="text-[11px] font-extrabold text-orange-300">أقمشة وجلود</span>
@@ -195,6 +194,73 @@
     <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" onclick="recordContactClick('facebook')" class="text-blue-400 hover:text-blue-300 underline font-bold">صفحتنا على فيسبوك</a>
   </footer>
 
+  <!-- نافذة القياس والتركيب وحساب السعر -->
+  <div id="measureModal" onclick="closeMeasureModal()" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div>
+          <h2 class="text-lg font-black text-stone-900">حساب القياس والتركيب</h2>
+          <p id="measureProductName" class="text-xs text-stone-500 font-bold"></p>
+        </div>
+        <button type="button" onclick="closeMeasureModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="block text-xs font-extrabold text-stone-800">القياسات الجاهزة المتوفرة عنا</label>
+        <div id="presetSizesBox" class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="applyPresetSize('2×3 م')" class="preset-size-btn bg-stone-100 hover:bg-amber-100 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer">2×3 م</button>
+          <button type="button" onclick="applyPresetSize('3×4 م')" class="preset-size-btn bg-stone-100 hover:bg-amber-100 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer">3×4 م</button>
+          <button type="button" onclick="applyPresetSize('4×5 م')" class="preset-size-btn bg-stone-100 hover:bg-amber-100 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer">4×5 م</button>
+          <button type="button" onclick="applyPresetSize('4×6 م')" class="preset-size-btn bg-stone-100 hover:bg-amber-100 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer">4×6 م</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">الطول (متر)</label>
+          <input id="measureLength" type="number" step="0.1" min="0.5" value="4" oninput="calcAreaSummary()"
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">العرض (متر)</label>
+          <input id="measureWidth" type="number" step="0.1" min="0.5" value="3" oninput="calcAreaSummary()"
+            class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
+        </div>
+      </div>
+
+      <!-- خيار التركيب للسجاد والموكيت -->
+      <div id="installOptionBox" class="space-y-1.5">
+        <label class="block text-xs font-extrabold text-stone-800">خيار السجاد والموكيت</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="installYesBtn" onclick="setInstallMode('مع تركيب')"
+            class="bg-emerald-700 text-white text-xs font-black py-2.5 rounded-2xl cursor-pointer transition">
+            مع تركيب
+          </button>
+          <button type="button" id="installNoBtn" onclick="setInstallMode('من دون تركيب')"
+            class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-black py-2.5 rounded-2xl cursor-pointer transition">
+            من دون تركيب
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-extrabold text-stone-800">
+          <span>المساحة: <span id="measureAreaLabel" class="text-orange-700">12.0 م²</span></span>
+          <span id="measureInstallLabel" class="bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full">مع تركيب</span>
+        </div>
+        <div class="flex items-center justify-between text-sm font-black text-emerald-950 border-t border-emerald-200/70 pt-1.5">
+          <span>السعر التقديري:</span>
+          <span id="measurePriceLabel" class="text-orange-600">حسب السعر</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="confirmMeasureToCart()"
+        class="w-full bg-orange-600 hover:bg-orange-500 text-white text-sm font-black py-3 rounded-full shadow transition cursor-pointer">
+        إضافة للسلة بهذا القياس والخيار
+      </button>
+    </div>
+  </div>
+
   <!-- نافذة السلة -->
   <div id="cartModal" onclick="closeCartModal()" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
@@ -221,8 +287,8 @@
         <input id="cartCustomerAddress" type="text" placeholder="اكتب عنوان التوصيل أو اضغط موقعي GPS..." class="w-full border-2 border-amber-300 bg-amber-50/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
       </div>
       <div class="space-y-1">
-        <label class="block text-xs font-bold text-stone-700">ملاحظة إضافية أو قياس (اختياري)</label>
-        <input id="cartCustomerNote" type="text" placeholder="مثال: القياس 4×3 متر..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
+        <label class="block text-xs font-bold text-stone-700">ملاحظة إضافية (اختياري)</label>
+        <input id="cartCustomerNote" type="text" placeholder="مثال: موعد مناسب للتركيب..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500" />
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
         <button type="button" onclick="clearCart()" class="bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-extrabold px-3 py-2.5 rounded-full transition cursor-pointer">تفريغ السلة</button>
@@ -257,6 +323,7 @@
     const STORE_LOCATION_AR = "الأردن — إربد، مقابل بلدية إربد الكبرى";
     const STORE_LOCATION_EN = "Jordan — Irbid, Opposite Greater Irbid Municipality";
     const APK_DOWNLOAD_URL = "https://median.co/share/eeydzyx#apk";
+    const INSTALL_RATE_PER_SQM = 0; // عدّلها إذا أردت أجرة تركيب تلقائية لكل م² مثل 1.5
 
     const CATEGORY_LABELS = {
       all: "الكل",
@@ -280,9 +347,9 @@
     };
 
     const DEFAULT_PRODUCTS = [
-      { id: "default-1", name: "سجادة صالون كلاسيكية", price: "55 دينار", category: "sajjad", availability: "available", hidden: false, description: "سجادة عالية الكثافة بملمس ناعم وألوان ثابتة.", images: [] },
-      { id: "default-2", name: "موكيت أرضيات متين", price: "4 دينار / م²", category: "moket", availability: "available", hidden: false, description: "موكيت عملي ومقاوم للاهتراء للمنازل والمكاتب.", images: [] },
-      { id: "default-3", name: "إسفنج كثافة عالية للكنب", price: "18 دينار", category: "sponge", availability: "available", hidden: false, description: "إسفنج مريح وثابت للتنجيد والجلسات.", images: [] }
+      { id: "default-1", name: "سجادة صالون كلاسيكية", price: "55 دينار", category: "sajjad", availability: "available", isClearance: false, dimensions: "3×4 م", colors: "بيج، رمادي", material: "تركيب كثيف", description: "سجادة عالية الكثافة بملمس ناعم وألوان ثابتة.", images: [] },
+      { id: "default-2", name: "موكيت أرضيات متين", price: "4 دينار / م²", category: "moket", availability: "available", isClearance: false, dimensions: "حسب القياس", colors: "بني، كحلي", material: "مقاوم للاهتراء", description: "موكيت عملي ومقاوم للاهتراء للمنازل والمكاتب.", images: [] },
+      { id: "default-3", name: "إسفنج كثافة عالية للكنب", price: "18 دينار", category: "sponge", availability: "available", isClearance: false, dimensions: "200×120 سم", colors: "أبيض، رمادي", material: "كثافة 35", description: "إسفنج مريح وثابت للتنجيد والجلسات.", images: [] }
     ];
 
     let allProducts = [];
@@ -294,6 +361,9 @@
     let lightboxImages = [];
     let lightboxIndex = 0;
     let currentLang = "ar";
+    let activeMeasureProduct = null;
+    let activeInstallMode = "مع تركيب";
+    let activeCalculatedPriceText = "";
 
     function normalizeCategory(cat) {
       const raw = String(cat || "").trim();
@@ -304,12 +374,17 @@
       const images = Array.isArray(item.images)
         ? item.images.filter(Boolean)
         : (item.imageUrl ? [item.imageUrl] : []);
+      const category = normalizeCategory(item.category);
       return {
         id,
         name: item.name || "منتج بدون اسم",
         price: String(item.price || "حسب الطلب"),
-        category: normalizeCategory(item.category),
+        category,
         availability: item.availability || "available",
+        isClearance: Boolean(item.isClearance) || category === "clearance",
+        dimensions: item.dimensions || "",
+        colors: item.colors || "",
+        material: item.material || "",
         hidden: Boolean(item.hidden),
         description: item.description || "",
         images
@@ -332,8 +407,14 @@
 
     async function loadProductsFromFirebase() {
       const statusEl = document.getElementById("statusMessage");
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/products.json`, { cache: "no-store" });
+        const res = await fetch(`${FIREBASE_DB_URL}/products.json?t=${Date.now()}`, {
+          cache: "no-store",
+          signal: controller.signal
+        });
+        clearTimeout(timer);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
@@ -352,6 +433,7 @@
         if (statusEl) statusEl.classList.add("hidden");
         renderProducts();
       } catch (err) {
+        clearTimeout(timer);
         console.error("Load products error:", err);
         allProducts = DEFAULT_PRODUCTS.map((p) => normalizeProduct(p.id, p));
         if (statusEl) {
@@ -366,12 +448,17 @@
       const statusEl = document.getElementById("statusMessage");
       if (!grid) return;
 
-      let filtered = allProducts.filter((p) => {
-        const matchCat = currentCategory === "all" || p.category === currentCategory;
+      const filtered = allProducts.filter((p) => {
+        const matchCat =
+          currentCategory === "all" ||
+          (currentCategory === "clearance" ? (p.isClearance || p.category === "clearance") : p.category === currentCategory);
         const q = searchQuery.trim().toLowerCase();
         const matchSearch = !q ||
           p.name.toLowerCase().includes(q) ||
           p.description.toLowerCase().includes(q) ||
+          p.dimensions.toLowerCase().includes(q) ||
+          p.colors.toLowerCase().includes(q) ||
+          p.material.toLowerCase().includes(q) ||
           (CATEGORY_LABELS[p.category] || "").toLowerCase().includes(q);
         return matchCat && matchSearch;
       });
@@ -406,16 +493,23 @@
                   : `<div class="w-full h-full flex items-center justify-center text-stone-400 font-bold text-sm">لا توجد صورة</div>`
                 }
                 <span class="absolute top-3 right-3 bg-stone-900/80 text-amber-200 text-[11px] font-extrabold px-3 py-1 rounded-full">${catLabel}</span>
+                ${p.isClearance ? `<span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">تصفية</span>` : ""}
                 <span class="absolute bottom-3 left-3 bg-emerald-100 text-emerald-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${availText}</span>
               </div>
               <div class="p-4 space-y-1.5">
                 <h3 class="font-black text-base text-stone-900">${p.name}</h3>
                 <p class="text-orange-600 font-black text-sm">${p.price}</p>
-                ${p.description ? `<p class="text-xs text-stone-600 line-clamp-2">${p.description}</p>` : ""}
+                <div class="text-[11px] text-stone-600 flex flex-wrap gap-1.5 pt-0.5">
+                  ${p.dimensions ? `<span class="bg-stone-100 px-2 py-0.5 rounded-full">القياس: <b>${p.dimensions}</b></span>` : ""}
+                  ${p.colors ? `<span class="bg-stone-100 px-2 py-0.5 rounded-full">الألوان: <b>${p.colors}</b></span>` : ""}
+                  ${p.material ? `<span class="bg-stone-100 px-2 py-0.5 rounded-full">الخامة: <b>${p.material}</b></span>` : ""}
+                </div>
+                ${p.description ? `<p class="text-xs text-stone-600 line-clamp-2 pt-1">${p.description}</p>` : ""}
               </div>
             </div>
-            <div class="px-4 pb-4">
-              <button type="button" onclick="addToCart('${p.id}')" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-black py-2.5 rounded-full transition cursor-pointer">أضف إلى السلة</button>
+            <div class="px-4 pb-4 grid grid-cols-2 gap-2">
+              <button type="button" onclick="openMeasureModal('${p.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-black py-2.5 rounded-full transition cursor-pointer">القياس والتركيب</button>
+              <button type="button" onclick="addToCart('${p.id}')" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-black py-2.5 rounded-full transition cursor-pointer">أضف إلى السلة</button>
             </div>
           </article>
         `;
@@ -452,15 +546,104 @@
       renderProducts();
     }
 
-    function addToCart(productId) {
+    function openMeasureModal(productId) {
       const prod = allProducts.find((p) => p.id === productId);
       if (!prod) return;
-      const existing = cart.find((i) => i.id === productId);
+      activeMeasureProduct = prod;
+      document.getElementById("measureProductName").textContent = `${prod.name} — ${prod.price}`;
+
+      const match = (prod.dimensions || "").match(/([\d.]+)\s*[×x*]\s*([\d.]+)/);
+      document.getElementById("measureLength").value = match ? match[1] : "4";
+      document.getElementById("measureWidth").value = match ? match[2] : "3";
+
+      const isFlooring = prod.category === "sajjad" || prod.category === "moket";
+      document.getElementById("installOptionBox").classList.toggle("hidden", !isFlooring);
+      setInstallMode(isFlooring ? "مع تركيب" : "من دون تركيب");
+      calcAreaSummary();
+      document.getElementById("measureModal").classList.remove("hidden");
+    }
+
+    function closeMeasureModal() {
+      document.getElementById("measureModal").classList.add("hidden");
+      activeMeasureProduct = null;
+    }
+
+    function applyPresetSize(label) {
+      const match = label.match(/([\d.]+)\s*[×x*]\s*([\d.]+)/);
+      if (!match) return;
+      document.getElementById("measureLength").value = match[1];
+      document.getElementById("measureWidth").value = match[2];
+      calcAreaSummary();
+    }
+
+    function setInstallMode(mode) {
+      activeInstallMode = mode;
+      const yesBtn = document.getElementById("installYesBtn");
+      const noBtn = document.getElementById("installNoBtn");
+      const badge = document.getElementById("measureInstallLabel");
+      if (mode === "مع تركيب") {
+        yesBtn.className = "bg-emerald-700 text-white text-xs font-black py-2.5 rounded-2xl cursor-pointer transition";
+        noBtn.className = "bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-black py-2.5 rounded-2xl cursor-pointer transition";
+      } else {
+        noBtn.className = "bg-stone-900 text-white text-xs font-black py-2.5 rounded-2xl cursor-pointer transition";
+        yesBtn.className = "bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-black py-2.5 rounded-2xl cursor-pointer transition";
+      }
+      if (badge) badge.textContent = mode;
+      calcAreaSummary();
+    }
+
+    function calcAreaSummary() {
+      const l = parseFloat(document.getElementById("measureLength").value) || 0;
+      const w = parseFloat(document.getElementById("measureWidth").value) || 0;
+      const area = l * w;
+      document.getElementById("measureAreaLabel").textContent = `${area.toFixed(1)} م²`;
+
+      const priceEl = document.getElementById("measurePriceLabel");
+      if (!activeMeasureProduct || !priceEl) return;
+
+      const rawPrice = String(activeMeasureProduct.price || "");
+      const numMatch = rawPrice.match(/[\d.]+/);
+      const unitPrice = numMatch ? parseFloat(numMatch[0]) : null;
+      const isPerSqm = /م²|متر|sqm|m2/i.test(rawPrice);
+
+      const isFlooring = activeMeasureProduct.category === "sajjad" || activeMeasureProduct.category === "moket";
+      const installCost = (isFlooring && activeInstallMode === "مع تركيب") ? (area * INSTALL_RATE_PER_SQM) : 0;
+
+      if (unitPrice !== null && isPerSqm && area > 0) {
+        const total = (area * unitPrice) + installCost;
+        activeCalculatedPriceText = `${total.toFixed(2).replace(/\.00$/, "")} دينار`;
+      } else if (unitPrice !== null && area > 0) {
+        const total = unitPrice + installCost;
+        activeCalculatedPriceText = `${total.toFixed(2).replace(/\.00$/, "")} دينار`;
+      } else {
+        activeCalculatedPriceText = rawPrice || "حسب الطلب";
+      }
+
+      priceEl.textContent = activeCalculatedPriceText;
+    }
+
+    function confirmMeasureToCart() {
+      if (!activeMeasureProduct) return;
+      const l = parseFloat(document.getElementById("measureLength").value) || 0;
+      const w = parseFloat(document.getElementById("measureWidth").value) || 0;
+      const sizeText = `${l}×${w} م (${(l * w).toFixed(1)} م²)`;
+      const isFlooring = activeMeasureProduct.category === "sajjad" || activeMeasureProduct.category === "moket";
+      const installText = isFlooring ? activeInstallMode : "";
+      addToCart(activeMeasureProduct.id, sizeText, installText, activeCalculatedPriceText);
+      closeMeasureModal();
+    }
+
+    function addToCart(productId, sizeText = "", installText = "", customPrice = "") {
+      const prod = allProducts.find((p) => p.id === productId);
+      if (!prod) return;
+      const finalSize = sizeText || prod.dimensions || "قياس قياسي";
+      const finalPrice = customPrice || prod.price;
+      const existing = cart.find((i) => i.id === productId && i.size === finalSize && i.install === installText && i.price === finalPrice);
       if (existing) existing.qty += 1;
-      else cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      else cart.push({ id: prod.id, name: prod.name, price: finalPrice, size: finalSize, install: installText, qty: 1 });
       localStorage.setItem("falahCart", JSON.stringify(cart));
       updateCartBadges();
-      showToast(`تمت إضافة "${prod.name}" إلى السلة`);
+      showToast(`تمت إضافة "${prod.name}" (${finalPrice}) إلى السلة`);
     }
 
     function updateCartBadges() {
@@ -477,12 +660,15 @@
         container.innerHTML = `<p class="text-center text-stone-500 text-sm py-6 font-bold">السلة فارغة حالياً.</p>`;
       } else {
         container.innerHTML = cart.map((item, idx) => `
-          <div class="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-2xl px-3.5 py-2.5 text-sm">
+          <div class="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-2xl px-3.5 py-2.5 text-sm gap-2">
             <div>
               <div class="font-black text-stone-900">${item.name}</div>
               <div class="text-xs text-orange-600 font-bold">${item.price} × ${item.qty}</div>
+              <div class="text-[11px] text-stone-600 font-semibold">
+                القياس: ${item.size || "قياسي"}${item.install ? ` • ${item.install}` : ""}
+              </div>
             </div>
-            <button type="button" onclick="removeCartItem(${idx})" class="text-red-600 font-black text-xs px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 cursor-pointer">حذف</button>
+            <button type="button" onclick="removeCartItem(${idx})" class="text-red-600 font-black text-xs px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 cursor-pointer shrink-0">حذف</button>
           </div>
         `).join("");
       }
@@ -523,7 +709,7 @@
       const note = document.getElementById("cartCustomerNote").value.trim();
       const lines = [
         "طلب جديد — مؤسسة فلاح الردايدة:",
-        ...cart.map((i, idx) => `${idx + 1}. ${i.name} (${i.price}) × ${i.qty}`),
+        ...cart.map((i, idx) => `${idx + 1}. ${i.name} (${i.price}) × ${i.qty} — القياس: ${i.size || "قياسي"}${i.install ? ` (${i.install})` : ""}`),
         name ? `الاسم: ${name}` : "",
         phone ? `الهاتف: ${phone}` : "",
         address ? `العنوان: ${address}` : "",
